@@ -1,0 +1,345 @@
+/* MINLIGHT MUSIC — YouTube Music responsive page */
+.youtube-music-page {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 28px;
+  color: var(--text-primary, #f8f5ff);
+}
+
+.youtube-music-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(24px, 4.5vw, 48px);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(139, 92, 246, 0.28), transparent 35%),
+    radial-gradient(ellipse at 4% 100%, rgba(109, 40, 217, 0.16), transparent 42%),
+    linear-gradient(135deg, #211432 0%, #171020 52%, #100d19 100%);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+}
+
+.youtube-music-hero::after {
+  position: absolute;
+  z-index: -1;
+  right: -65px;
+  bottom: -115px;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(196, 181, 253, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(196, 181, 253, 0.025), 0 0 0 58px rgba(196, 181, 253, 0.02);
+  content: "";
+  pointer-events: none;
+}
+
+.youtube-music-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-light, #c4b5fd);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.youtube-music-hero h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+}
+
+.youtube-music-hero > p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--text-secondary, #aaa2b8);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.youtube-music-search {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 860px;
+  margin-top: 27px;
+}
+
+.youtube-music-search input,
+.youtube-music-search select {
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 13px;
+  outline: none;
+  background: rgba(12, 9, 20, 0.78);
+  color: var(--text-primary, #f8f5ff);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.youtube-music-search input {
+  flex: 1 1 360px;
+}
+
+.youtube-music-search input::placeholder {
+  color: #8e849f;
+}
+
+.youtube-music-search select {
+  flex: 0 0 155px;
+  cursor: pointer;
+}
+
+.youtube-music-search input:focus,
+.youtube-music-search select:focus {
+  border-color: var(--accent-light, #c4b5fd);
+  background: rgba(12, 9, 20, 0.96);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.13);
+}
+
+.youtube-music-search button,
+.youtube-load-more {
+  min-height: 48px;
+  padding: 0 23px;
+  border: 1px solid rgba(196, 181, 253, 0.18);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 55%, #6d28d9 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 7px 20px rgba(109, 40, 217, 0.2);
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+.youtube-music-search button:hover:not(:disabled),
+.youtube-load-more:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 25px rgba(109, 40, 217, 0.3);
+}
+
+.youtube-music-search button:focus-visible,
+.youtube-load-more:focus-visible {
+  outline: 3px solid rgba(196, 181, 253, 0.75);
+  outline-offset: 3px;
+}
+
+.youtube-music-search button:disabled,
+.youtube-load-more:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.youtube-music-error {
+  margin: 18px 0 0;
+  padding: 12px 15px;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 12px;
+  background: rgba(127, 29, 29, 0.13);
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.youtube-music-results {
+  margin-top: clamp(25px, 4vw, 36px);
+}
+
+.youtube-music-results-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.youtube-music-results-heading h2 {
+  margin: 0;
+  color: var(--text-primary, #f8f5ff);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.35px;
+}
+
+.youtube-music-results-heading span {
+  color: var(--text-secondary, #aaa2b8);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.youtube-music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(205px, 100%), 1fr));
+  align-items: start;
+  gap: clamp(13px, 1.8vw, 21px);
+}
+
+.youtube-music-empty {
+  display: grid;
+  min-height: 270px;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 30px 18px;
+  text-align: center;
+  color: var(--text-secondary, #aaa2b8);
+}
+
+.youtube-music-empty > span {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  margin-bottom: 5px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 21px;
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.24), rgba(109, 40, 217, 0.08));
+  color: #c4b5fd;
+  font-size: 25px;
+  box-shadow: 0 12px 35px rgba(109, 40, 217, 0.12);
+}
+
+.youtube-music-empty h2 {
+  margin: 5px 0 0;
+  color: var(--text-primary, #f8f5ff);
+  font-size: 19px;
+}
+
+.youtube-music-empty p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.youtube-load-more {
+  display: block;
+  min-width: 175px;
+  margin: 27px auto 0;
+}
+
+@media (min-width: 1100px) {
+  .youtube-music-grid {
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .youtube-music-hero {
+    padding: 25px 22px;
+    border-radius: 21px;
+  }
+
+  .youtube-music-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(115px, 0.42fr);
+    gap: 9px;
+  }
+
+  .youtube-music-search input {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .youtube-music-search select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .youtube-music-search button {
+    width: 100%;
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .youtube-music-page {
+    padding-bottom: 18px;
+  }
+
+  .youtube-music-hero {
+    padding: 23px 17px;
+    border-radius: 18px;
+  }
+
+  .youtube-music-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+  }
+
+  .youtube-music-hero h1 {
+    margin-top: 10px;
+    font-size: 29px;
+    letter-spacing: -0.9px;
+  }
+
+  .youtube-music-hero > p {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .youtube-music-search {
+    grid-template-columns: minmax(0, 1fr) minmax(105px, 0.8fr);
+    margin-top: 20px;
+  }
+
+  .youtube-music-search input,
+  .youtube-music-search select,
+  .youtube-music-search button {
+    min-height: 45px;
+    border-radius: 11px;
+    font-size: 12px;
+  }
+
+  .youtube-music-search input {
+    padding-inline: 12px;
+  }
+
+  .youtube-music-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .youtube-music-results-heading {
+    margin-bottom: 14px;
+  }
+
+  .youtube-music-results-heading h2 {
+    font-size: 18px;
+  }
+
+  .youtube-music-results-heading span {
+    font-size: 11px;
+  }
+
+  .youtube-music-empty {
+    min-height: 230px;
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .youtube-music-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .youtube-music-search input,
+  .youtube-music-search select,
+  .youtube-music-search button,
+  .youtube-load-more {
+    transition: none;
+  }
+}

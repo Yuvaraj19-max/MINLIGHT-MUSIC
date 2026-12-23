@@ -1,0 +1,6 @@
+ .search-page { width:100%; min-width:0; }
+.search-page > p { color:var(--text-secondary); margin-bottom:26px; }
+.search-page h2 { font-size:20px; margin:24px 0 18px; }
+.search-page .music-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr)); gap:20px; }
+.search-page .music-grid > p { grid-column:1/-1; color:var(--text-secondary); padding:20px 0; }
+@media(max-width:640px) { .search-page .music-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }

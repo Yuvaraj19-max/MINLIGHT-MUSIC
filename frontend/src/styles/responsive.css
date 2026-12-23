@@ -1,0 +1,254 @@
+/* MINLIGHT MUSIC — responsive layout foundation */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Poppins', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+.app-container,
+.app-main,
+.main-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main-content {
+  padding-bottom: 150px;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Tablet: retain a readable sidebar while reducing page gutters. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .sidebar {
+    width: 190px !important;
+    min-width: 190px !important;
+    padding-inline: 12px !important;
+  }
+
+  .main-content {
+    padding: 24px 20px 145px !important;
+  }
+
+  .navbar {
+    padding-inline: 18px !important;
+  }
+}
+
+/* Mobile: compact navigation and prevent horizontal page overflow. */
+@media (max-width: 640px) {
+  .sidebar {
+    width: 62px !important;
+    min-width: 62px !important;
+    padding: 13px 6px 9px !important;
+    gap: 12px !important;
+  }
+
+  .sidebar-brand {
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .brand-copy,
+  .sidebar-group h4,
+  .sidebar-link-label,
+  .sidebar-active-dot,
+  .sidebar-bottom .sidebar-version,
+  .sidebar-auth-link span:last-child {
+    display: none !important;
+  }
+
+  .sidebar-scroll {
+    min-height: 0;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: none;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-group {
+    margin: 5px 0 11px !important;
+  }
+
+  .sidebar-group nav {
+    gap: 4px !important;
+  }
+
+  .sidebar-link {
+    width: 100%;
+    min-height: 42px !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .sidebar-link-icon {
+    width: auto !important;
+    flex: none !important;
+    font-size: 19px !important;
+  }
+
+  .sidebar-auth-link {
+    justify-content: center !important;
+    padding: 8px 0 !important;
+  }
+
+  .navbar {
+    min-height: 58px !important;
+    padding: 0 9px !important;
+    gap: 7px !important;
+  }
+
+  .navbar-search-wrap {
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    padding: 9px 10px !important;
+  }
+
+  .navbar-search-wrap input {
+    width: 100%;
+    min-width: 0 !important;
+    font-size: 11px !important;
+  }
+
+  .navbar-search-wrap kbd,
+  .navbar-icon-btn {
+    display: none !important;
+  }
+
+  .navbar-actions {
+    flex: 0 0 auto !important;
+  }
+
+  .user-profile {
+    padding: 2px !important;
+  }
+
+  .user-info,
+  .profile-chevron {
+    display: none !important;
+  }
+
+  .user-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
+  }
+
+  .main-content {
+    min-width: 0;
+    padding: 15px 10px 130px !important;
+    overflow-x: clip !important;
+  }
+
+  .main-content h1 {
+    font-size: clamp(20px, 6vw, 26px) !important;
+    line-height: 1.25 !important;
+  }
+
+  .main-content > * {
+    max-width: 100%;
+  }
+
+  .music-card,
+  .song-card,
+  .album-card {
+    min-width: 0 !important;
+  }
+
+  .youtube-music-search {
+    flex-direction: column;
+  }
+
+  .youtube-music-search input,
+  .youtube-music-search select,
+  .youtube-music-search button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .sidebar {
+    width: 55px !important;
+    min-width: 55px !important;
+  }
+
+  .brand-mark {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+  }
+
+  .main-content {
+    padding-inline: 8px !important;
+  }
+
+  .navbar {
+    padding-inline: 7px !important;
+  }
+}
+
+@media (min-width: 901px) {
+  .main-content {
+    padding-bottom: 145px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

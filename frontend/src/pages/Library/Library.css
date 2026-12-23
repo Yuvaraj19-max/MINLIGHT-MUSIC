@@ -1,0 +1,356 @@
+.library-page {
+  width: 100%;
+  padding: 5px 0 30px;
+  color: var(--text-primary);
+}
+
+.library-header {
+  margin-bottom: 28px;
+}
+
+.library-eyebrow {
+  color: var(--accent-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.library-header h1 {
+  margin: 9px 0;
+  font-size: 34px;
+}
+
+.library-header p,
+.library-section-heading p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Statistics */
+
+.library-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.library-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.library-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: rgba(139, 92, 246, 0.15);
+  font-size: 23px;
+}
+
+.library-stat-card h2 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+
+.library-stat-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Quick Access */
+
+.library-quick-section {
+  margin-bottom: 38px;
+}
+
+.library-quick-section > h2,
+.library-section-heading h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.library-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.library-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.library-quick-card > span:first-child {
+  font-size: 28px;
+}
+
+.library-quick-card div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.library-quick-card strong {
+  font-size: 14px;
+}
+
+.library-quick-card small {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.library-quick-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-light);
+}
+
+.quick-purple {
+  background: linear-gradient(120deg, #43217d, #211631);
+}
+
+.quick-pink {
+  background: linear-gradient(120deg, #782d60, #291725);
+}
+
+.quick-blue {
+  background: linear-gradient(120deg, #263f79, #191b32);
+}
+
+.quick-arrow {
+  font-size: 20px;
+}
+
+/* Sections */
+
+.library-section {
+  margin-bottom: 38px;
+}
+
+.library-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.library-section-heading h2 {
+  margin-bottom: 5px;
+}
+
+.library-section-heading button {
+  border: none;
+  background: transparent;
+  color: var(--accent-light);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.library-section-heading button:hover {
+  color: white;
+}
+
+/* Recently played rows */
+
+.library-song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.library-song-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.library-song-row:hover {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.library-song-number {
+  width: 20px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.library-song-row img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.library-song-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.library-song-info strong {
+  font-size: 14px;
+}
+
+.library-song-info small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.library-row-play {
+  color: var(--accent-light);
+  font-size: 17px;
+  opacity: 0;
+  transition: 0.2s ease;
+}
+
+.library-song-row:hover .library-row-play {
+  opacity: 1;
+}
+
+/* Liked songs and playlists */
+
+.library-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 18px;
+}
+
+.library-mini-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.library-mini-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-purple);
+  box-shadow: var(--shadow-purple);
+}
+
+.library-mini-card img,
+.library-playlist-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.library-playlist-cover {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #6d28d9, #211631);
+  color: white;
+  font-size: 55px;
+}
+
+.library-mini-card strong {
+  overflow: hidden;
+  margin-bottom: 6px;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-mini-card small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.library-empty {
+  padding: 25px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.playlist-empty button {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent-purple);
+  color: white;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .library-stats,
+  .library-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .library-page {
+    padding: 0 0 25px;
+  }
+
+  .library-header h1 {
+    font-size: 27px;
+  }
+
+  .library-stats,
+  .library-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .library-stat-card {
+    padding: 15px;
+  }
+
+  .library-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .library-quick-card {
+    padding: 15px;
+  }
+}

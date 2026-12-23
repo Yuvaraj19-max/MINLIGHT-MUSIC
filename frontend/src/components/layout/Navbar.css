@@ -1,0 +1,237 @@
+.navbar {
+  min-height: 76px;
+  width: 100%;
+  padding: 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: color-mix(in srgb, var(--bg-primary) 91%, transparent);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 20;
+}
+.navbar-search-wrap {
+  width: min(470px, 55%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--bg-secondary);
+  box-shadow: inset 0 1px #ffffff08;
+}
+.navbar-search-mark {
+  color: var(--accent-light);
+  font-size: 23px;
+  line-height: 1;
+}
+.navbar-search-wrap input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+.navbar-search-wrap input::placeholder {
+  color: var(--text-secondary);
+}
+.navbar-search-wrap kbd {
+  padding: 3px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.navbar-icon-btn {
+  width: 39px;
+  height: 39px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 17px;
+  cursor: pointer;
+}
+.profile-wrapper {
+  position: relative;
+}
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.user-profile:hover,
+.user-profile.profile-active {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  background: linear-gradient(145deg, #b69aff, #6d28d9 70%, #35126d);
+  box-shadow: 0 5px 16px #8b5cf63d;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.user-info strong {
+  font-size: 11px;
+}
+.user-info small {
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+.profile-chevron {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 250px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  background: var(--bg-card);
+  box-shadow: 0 18px 50px #0007;
+  z-index: 1000;
+  animation: dropdown-in 0.18s ease;
+}
+.dropdown-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px;
+}
+.dropdown-user > span:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dropdown-user strong {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.dropdown-user small {
+  overflow: hidden;
+  max-width: 175px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+.dropdown-avatar {
+  border-radius: 50%;
+}
+.dropdown-divider {
+  height: 1px;
+  margin: 7px 0;
+  background: var(--border-color);
+}
+.profile-dropdown > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+.profile-dropdown > button:hover {
+  background: #8b5cf622;
+  color: var(--accent-light);
+}
+.profile-dropdown > button > span {
+  width: 18px;
+  color: var(--accent-light);
+  text-align: center;
+  font-size: 15px;
+}
+.profile-dropdown > button.logout-option {
+  color: #f87171;
+}
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 20px;
+  }
+}
+@media (max-width: 640px) {
+  .navbar {
+    min-height: 66px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .navbar-search-wrap {
+    width: auto;
+    flex: 1;
+    padding: 10px;
+    gap: 7px;
+  }
+  .navbar-search-wrap kbd,
+  .navbar-icon-btn {
+    display: none;
+  }
+  .navbar-actions {
+    gap: 4px;
+  }
+  .user-profile {
+    gap: 0;
+    padding: 4px;
+  }
+  .user-info,
+  .profile-chevron {
+    display: none;
+  }
+  .user-avatar {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+  .profile-dropdown {
+    right: 0;
+    width: 230px;
+  }
+}

@@ -1,0 +1,178 @@
+
+.premium-page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 25px 130px;
+  color: var(--text-primary);
+}
+
+.premium-hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.premium-tag {
+  color: var(--accent-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.premium-hero h1 {
+  font-size: 38px;
+  margin: 15px 0 10px;
+}
+
+.premium-hero p,
+.plan-description {
+  color: var(--text-secondary);
+}
+
+.billing-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.billing-toggle button {
+  padding: 11px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.billing-toggle button.selected {
+  color: white;
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+}
+
+.save-label {
+  margin-left: 8px;
+  font-size: 10px;
+}
+
+.premium-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.plan-card {
+  position: relative;
+  padding: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+}
+
+.plan-card h2 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.plan-description {
+  font-size: 14px;
+  min-height: 22px;
+}
+
+.plan-price {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 25px 0;
+}
+
+.plan-price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.plan-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+}
+
+.plan-card li {
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.current-plan,
+.upgrade-button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.current-plan {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  cursor: not-allowed;
+}
+
+.premium-plan {
+  border: 1px solid var(--accent-purple);
+  box-shadow: var(--shadow-purple);
+}
+
+.popular-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--accent-purple);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.upgrade-button {
+  background: var(--accent-purple);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.upgrade-button:hover {
+  background: var(--accent-dark);
+}
+
+.premium-note {
+  margin-top: 25px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .premium-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-hero h1 {
+    font-size: 29px;
+  }
+
+  .plan-card {
+    padding: 22px;
+  }
+}
+
+/* Premium cards use a restrained 3D lift rather than a heavy visual effect. */
+.plan-card { transform-style:preserve-3d; transition:transform .28s ease,box-shadow .28s ease; }
+.plan-card:hover { transform:perspective(900px) rotateX(2deg) translateY(-5px); box-shadow:0 20px 38px #00000030,var(--shadow-purple); }
+.premium-hero { position:relative; }
+.premium-hero h1 { letter-spacing:-1.2px; text-shadow:0 8px 30px #8b5cf633; }
+@media(prefers-reduced-motion:reduce) { .plan-card { transition:none; } .plan-card:hover { transform:none; } }

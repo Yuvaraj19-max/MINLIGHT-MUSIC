@@ -1,0 +1,35 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Backend build output and Gradle cache
+backend/minlight-music/.gradle/
+backend/minlight-music/build/
+backend/minlight-music/bin/
+
+# Uploaded user content and local runtime files
+backend/minlight-music/uploads/
+uploads/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Environment and credential files
+credentials.json
+secrets.json
