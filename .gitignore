@@ -33,3 +33,6 @@ Thumbs.db
 # Environment and credential files
 credentials.json
 secrets.json
+
+# Local database backups
+*.sql

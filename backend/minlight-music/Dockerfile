@@ -13,7 +13,13 @@ FROM eclipse-temurin:17-jre
 
 WORKDIR /app
 
-COPY --from=build /app/build/libs/minlight-music-*-SNAPSHOT.jar app.jar
+RUN groupadd --system spring && useradd --system --gid spring spring
+
+COPY --from=build --chown=spring:spring /app/build/libs/minlight-music-*-SNAPSHOT.jar app.jar
+
+RUN mkdir -p /app/uploads && chown -R spring:spring /app/uploads
+
+USER spring
 
 EXPOSE 8080
 

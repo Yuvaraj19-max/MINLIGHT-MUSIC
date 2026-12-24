@@ -5,15 +5,6 @@ interface UploadResponse {
   fileUrl: string;
 }
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "/api";
-
-const BACKEND_ORIGIN = new URL(API_BASE_URL, window.location.origin).origin;
-
-function resolveFileUrl(fileUrl: string): string {
-  return new URL(fileUrl, `${BACKEND_ORIGIN}/`).toString();
-}
-
 export async function uploadAudio(file: File): Promise<string> {
   const formData = new FormData();
   formData.append("file", file);
@@ -26,7 +17,7 @@ export async function uploadAudio(file: File): Promise<string> {
     }
   );
 
-  return resolveFileUrl(response.data.fileUrl);
+  return response.data.fileUrl;
 }
 
 export async function uploadCover(file: File): Promise<string> {
@@ -41,5 +32,5 @@ export async function uploadCover(file: File): Promise<string> {
     }
   );
 
-  return resolveFileUrl(response.data.fileUrl);
+  return response.data.fileUrl;
 }

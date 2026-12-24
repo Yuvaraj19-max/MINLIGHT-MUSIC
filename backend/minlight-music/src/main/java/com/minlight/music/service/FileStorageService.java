@@ -7,9 +7,11 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 
@@ -19,76 +21,113 @@ public class FileStorageService {
     @Value("${app.file-storage.upload-dir:uploads}")
     private String uploadDir;
 
-    
-public Path getAudioPath(String audioUrl) {
+    private static final Set<String> AUDIO_EXTENSIONS =
+            Set.of("mp3", "wav", "m4a", "aac");
 
-    if (audioUrl == null || audioUrl.isBlank()) {
-        throw new IllegalArgumentException("Invalid audio URL");
+    private static final Set<String> IMAGE_EXTENSIONS =
+            Set.of("jpg", "jpeg", "png", "webp");
+
+    // Normalize audio URL and store only relative path.
+    public String normalizeAudioUrl(String audioUrl) {
+        return normalizeUploadUrl(audioUrl, "audio", AUDIO_EXTENSIONS);
     }
 
-    String path = audioUrl;
-
-    // Support both localhost and production HTTPS URLs.
-    if (audioUrl.startsWith("http://") || audioUrl.startsWith("https://")) {
-        java.net.URI uri = java.net.URI.create(audioUrl);
-
-        if (uri.getHost() == null) {
-            throw new IllegalArgumentException("Invalid audio URL");
+    // Normalize cover URL and store only relative path.
+    public String normalizeCoverUrl(String coverUrl) {
+        if (coverUrl == null || coverUrl.isBlank()) {
+            return null;
         }
 
-        path = uri.getPath();
+        return normalizeUploadUrl(coverUrl, "covers", IMAGE_EXTENSIONS);
     }
 
-    if (path == null || !path.startsWith("/uploads/audio/")) {
-        throw new IllegalArgumentException("Invalid audio URL");
+    // Validate uploaded file URL.
+   private String normalizeUploadUrl(
+        String value,
+        String folder,
+        Set<String> allowedExtensions) {
+
+    if (value == null || value.isBlank()) {
+        throw new IllegalArgumentException("Invalid upload URL");
     }
 
-    String filename = path.substring("/uploads/audio/".length());
+    String prefix = "/uploads/" + folder + "/";
 
-    if (filename.isBlank()
-            || filename.contains("/")
-            || filename.contains("\\")
-            || filename.equals(".")
-            || filename.equals("..")) {
-        throw new IllegalArgumentException("Invalid audio filename");
+    // Accept only local relative upload paths.
+    // Reject external URLs, query strings and fragments.
+    if (!value.startsWith(prefix)
+            || value.contains("://")
+            || value.contains("?")
+            || value.contains("#")
+            || value.contains("\\")
+            || value.contains("..")) {
+        throw new IllegalArgumentException("Invalid upload URL");
     }
 
-    Path audioDirectory = Paths.get(uploadDir)
-            .toAbsolutePath()
-            .normalize()
-            .resolve("audio")
-            .normalize();
+    String filename = value.substring(prefix.length());
 
-    Path audioPath = audioDirectory.resolve(filename).normalize();
-
-    if (!audioPath.startsWith(audioDirectory)
-            || !Files.isRegularFile(audioPath)) {
-        throw new IllegalArgumentException("Audio file not found");
+    if (!filename.matches(
+            "[a-fA-F0-9-]{36}\\.[a-zA-Z0-9]+")) {
+        throw new IllegalArgumentException("Invalid upload filename");
     }
 
-    return audioPath;
+    String extension = filename.substring(
+            filename.lastIndexOf('.') + 1
+    ).toLowerCase(Locale.ROOT);
+
+    if (!allowedExtensions.contains(extension)) {
+        throw new IllegalArgumentException("Unsupported file extension");
+    }
+
+    return prefix + filename;
 }
 
-public void deleteAudio(String audioUrl) throws IOException {
+    // Resolve audio file from local storage.
+    public Path getAudioPath(String audioUrl) {
 
-    Path audioPath = getAudioPath(audioUrl);
+        String relativePath = normalizeAudioUrl(audioUrl);
 
-    Files.deleteIfExists(audioPath);
-}
+        String filename = relativePath.substring(
+                "/uploads/audio/".length()
+        );
 
+        Path audioDirectory = Paths.get(uploadDir)
+                .toAbsolutePath()
+                .normalize()
+                .resolve("audio")
+                .normalize();
 
-    private static final Set<String> AUDIO_EXTENSIONS = Set.of("mp3", "wav", "m4a", "aac");
+        Path audioPath = audioDirectory
+                .resolve(filename)
+                .normalize();
 
-    private static final Set<String> IMAGE_EXTENSIONS = Set.of("jpg", "jpeg", "png", "webp");
+        if (!audioPath.startsWith(audioDirectory)
+                || !Files.isRegularFile(audioPath)) {
+            throw new IllegalArgumentException("Audio file not found");
+        }
 
+        return audioPath;
+    }
+
+    // Delete audio file.
+    public void deleteAudio(String audioUrl) throws IOException {
+
+        Path audioPath = getAudioPath(audioUrl);
+
+        Files.deleteIfExists(audioPath);
+    }
+
+    // Store uploaded audio.
     public String storeAudio(MultipartFile file) throws IOException {
         return storeFile(file, "audio", AUDIO_EXTENSIONS);
     }
 
+    // Store uploaded cover image.
     public String storeCover(MultipartFile file) throws IOException {
         return storeFile(file, "covers", IMAGE_EXTENSIONS);
     }
 
+    // Common file storage method.
     private String storeFile(
             MultipartFile file,
             String folder,
@@ -106,37 +145,45 @@ public void deleteAudio(String audioUrl) throws IOException {
 
         String extension = originalFilename
                 .substring(originalFilename.lastIndexOf('.') + 1)
-                .toLowerCase();
+                .toLowerCase(Locale.ROOT);
 
         if (!allowedExtensions.contains(extension)) {
             throw new IllegalArgumentException(
-                    "Unsupported file extension: " + extension);
+                    "Unsupported file extension: " + extension
+            );
         }
+
         String contentType = file.getContentType();
 
         if (contentType == null) {
-            throw new IllegalArgumentException("Missing file content type.");
+            throw new IllegalArgumentException(
+                    "Missing file content type."
+            );
         }
 
-        if (folder.equals("audio") && !contentType.startsWith("audio/")) {
-            throw new IllegalArgumentException("Invalid audio file content.");
+        if (folder.equals("audio")
+                && !contentType.startsWith("audio/")) {
+            throw new IllegalArgumentException(
+                    "Invalid audio file content."
+            );
         }
 
         if (folder.equals("covers")
                 && !Set.of(
                         "image/jpeg",
                         "image/png",
-                        "image/webp").contains(contentType)) {
-            throw new IllegalArgumentException("Invalid cover image content.");
+                        "image/webp"
+                ).contains(contentType)) {
+            throw new IllegalArgumentException(
+                    "Invalid cover image content."
+            );
         }
 
-        Path directory = Paths.get(uploadDir)
+        Path root = Paths.get(uploadDir)
                 .toAbsolutePath()
-                .normalize()
-                .resolve(folder)
                 .normalize();
 
-        Path root = Paths.get(uploadDir).toAbsolutePath().normalize();
+        Path directory = root.resolve(folder).normalize();
 
         if (!directory.startsWith(root)) {
             throw new IllegalArgumentException("Invalid storage path.");
@@ -145,6 +192,7 @@ public void deleteAudio(String audioUrl) throws IOException {
         Files.createDirectories(directory);
 
         String storedFilename = UUID.randomUUID() + "." + extension;
+
         Path destination = directory.resolve(storedFilename);
 
         try (InputStream inputStream = file.getInputStream()) {

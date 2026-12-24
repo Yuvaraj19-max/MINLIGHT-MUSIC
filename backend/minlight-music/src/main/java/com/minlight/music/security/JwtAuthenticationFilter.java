@@ -47,34 +47,25 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-            logger.info("REQUEST METHOD: {}", request.getMethod());
-            logger.info("REQUEST URL: {}", request.getRequestURI());
-            logger.info("AUTH HEADER PRESENT: {}", authHeader != null);
-            logger.info("BEARER TOKEN PRESENT: {}",
-                    authHeader != null && authHeader.startsWith("Bearer "));
-
-            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-                logger.warn("Request continuing without JWT authentication");
-                filterChain.doFilter(request, response);
-                return;
-            }
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         String token = authHeader.substring(7).trim();
 
         try {
             String email = jwtService.extractEmail(token);
 
-            logger.info("JWT validated for user: {}", email);
-
             if (SecurityContextHolder.getContext()
                     .getAuthentication() == null) {
 
                 User user = userRepository.findByEmail(email)
-                        .filter(userEntity -> userEntity.isEnabled())
+                        .filter(User::isEnabled)
                         .orElse(null);
 
                 if (user == null) {
-                    logger.warn("User not found or disabled: {}", email);
+                    logger.warn("JWT authentication rejected.");
                 } else {
 
                     List<SimpleGrantedAuthority> authorities =
@@ -82,8 +73,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     .map(role -> new SimpleGrantedAuthority(
                                             "ROLE_" + role.getName()))
                                     .toList();
-
-                    logger.info("User authorities: {}", authorities);
 
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
@@ -93,16 +82,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
-
-                    logger.info("Authentication established: {}",
-                            authentication.isAuthenticated());
                 }
             }
 
         } catch (Exception exception) {
-            logger.error("JWT authentication failed: {}",
-                    exception.getMessage(), exception);
-
+            logger.warn("JWT authentication failed. Request remains unauthenticated.");
             SecurityContextHolder.clearContext();
         }
 

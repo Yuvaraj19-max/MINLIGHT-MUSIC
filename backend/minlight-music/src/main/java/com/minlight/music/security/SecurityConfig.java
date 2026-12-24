@@ -49,7 +49,7 @@ public class SecurityConfig {
             List.of("Authorization", "Content-Type", "Accept")
         );
 
-        configuration.setAllowCredentials(true);
+        configuration.setAllowCredentials(false);
 
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
