@@ -27,4 +27,4 @@ EXPOSE 8080
 
 # Fix mounted volume permissions at startup,
 # then run the application as the non-root spring user.
-ENTRYPOINT ["sh", "-c", "chown -R spring:spring /app/uploads && exec su -s /bin/sh spring -c 'exec java -jar /app/app.jar'"]
+ENTRYPOINT ["sh", "-c", "chown -R spring:spring /app/uploads && exec su -s /bin/sh spring -c 'exec /opt/java/openjdk/bin/java -jar /app/app.jar'"]
