@@ -1,5 +1,4 @@
-
-import './MusicCard.css';
+import "./MusicCard.css";
 
 interface MusicCardProps {
   title: string;
@@ -18,29 +17,19 @@ function MusicCard({
   onPlay,
   isLiked,
   onToggleLike,
-  onAddToPlaylist
+  onAddToPlaylist,
 }: MusicCardProps) {
   return (
-<div
-  className="music-card"
-  onClick={onPlay}
-  style={{ cursor: "pointer" }}
->
-
+    <div className="music-card" onClick={onPlay} style={{ cursor: "pointer" }}>
       <div className="music-card-artwork">
-
-        <img
-          src={image}
-          alt={title}
-          className="music-card-image"
-        />
+        <img src={image} alt={title} className="music-card-image" />
 
         <button
           className="music-play-button"
           onClick={(event) => {
-  event.stopPropagation();
-  onPlay();
-}}
+            event.stopPropagation();
+            onPlay();
+          }}
           aria-label={`Play ${title}`}
           type="button"
         >
@@ -48,7 +37,7 @@ function MusicCard({
         </button>
 
         <button
-          className={`music-like-button ${isLiked ? 'liked' : ''}`}
+          className={`music-like-button ${isLiked ? "liked" : ""}`}
           onClick={(event) => {
             event.stopPropagation();
             onToggleLike();
@@ -56,7 +45,7 @@ function MusicCard({
           aria-label={isLiked ? `Unlike ${title}` : `Like ${title}`}
           type="button"
         >
-          {isLiked ? '❤️' : '🤍'}
+          {isLiked ? "❤️" : "🤍"}
         </button>
 
         <button
@@ -68,16 +57,14 @@ function MusicCard({
           aria-label={`Add ${title} to playlist`}
           type="button"
         >
-          +
+          Add
         </button>
-
       </div>
 
       <div className="music-card-info">
         <h3>{title}</h3>
         <p>{artist}</p>
       </div>
-
     </div>
   );
 }
