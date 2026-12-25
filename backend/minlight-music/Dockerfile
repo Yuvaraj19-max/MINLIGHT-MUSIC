@@ -13,14 +13,18 @@ FROM eclipse-temurin:17-jre
 
 WORKDIR /app
 
+# Create application user
 RUN groupadd --system spring && useradd --system --gid spring spring
 
+# Copy application jar
 COPY --from=build --chown=spring:spring /app/build/libs/minlight-music-*-SNAPSHOT.jar app.jar
 
-RUN mkdir -p /app/uploads && chown -R spring:spring /app/uploads
-
-USER spring
+# Create upload directories
+RUN mkdir -p /app/uploads/audio /app/uploads/covers \
+    && chown -R spring:spring /app/uploads
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Fix mounted volume permissions at startup,
+# then run the application as the non-root spring user.
+ENTRYPOINT ["sh", "-c", "chown -R spring:spring /app/uploads && exec su -s /bin/sh spring -c 'exec java -jar /app/app.jar'"]
