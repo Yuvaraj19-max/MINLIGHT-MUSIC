@@ -20,9 +20,28 @@ function MusicCard({
   onAddToPlaylist,
 }: MusicCardProps) {
   return (
-    <div className="music-card" onClick={onPlay} style={{ cursor: "pointer" }}>
-      <div className="music-card-artwork">
-        <img src={image} alt={title} className="music-card-image" />
+    <article className="music-card">
+      <div
+        className="music-card-artwork"
+        onClick={onPlay}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onPlay();
+          }
+        }}
+        aria-label={`Play ${title}`}
+      >
+        <img
+          src={image}
+          alt={title}
+          className="music-card-image"
+          loading="lazy"
+        />
+
+        <div className="music-card-image-overlay" />
 
         <button
           className="music-play-button"
@@ -45,27 +64,23 @@ function MusicCard({
           aria-label={isLiked ? `Unlike ${title}` : `Like ${title}`}
           type="button"
         >
-          {isLiked ? "❤️" : "🤍"}
-        </button>
-
-        <button
-          className="music-add-button"
-          onClick={(event) => {
-            event.stopPropagation();
-            onAddToPlaylist();
-          }}
-          aria-label={`Add ${title} to playlist`}
-          type="button"
-        >
-          Add
+          {isLiked ? "♥" : "♡"}
         </button>
       </div>
 
       <div className="music-card-info">
-        <h3>{title}</h3>
-        <p>{artist}</p>
+        <h3 title={title}>{title}</h3>
+        <p title={artist}>{artist}</p>
+
+        <button
+          className="music-add-button"
+          onClick={onAddToPlaylist}
+          type="button"
+        >
+          + Add to playlist
+        </button>
       </div>
-    </div>
+    </article>
   );
 }
 
