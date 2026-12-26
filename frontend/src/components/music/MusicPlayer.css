@@ -1145,3 +1145,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* MOBILE + TABLET — FULL WIDTH COMPACT PLAYER */
+@media (max-width: 900px) {
+  .music-player:not(.player-expanded) {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+  }
+}

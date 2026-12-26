@@ -98,6 +98,24 @@ function MusicPlayer({
   const [volume, setVolume] = useState(0.6);
   const [expanded, setExpanded] = useState(false);
 
+  const touchStartY = useRef<number | null>(null);
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchStartY.current = event.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartY.current === null) return;
+
+    const difference = touchStartY.current - event.changedTouches[0].clientY;
+
+    if (Math.abs(difference) > 60) {
+      setExpanded(difference > 0);
+    }
+
+    touchStartY.current = null;
+  };
+
   const [equalizer, setEqualizer] = useState<EqualizerBand>(getSavedEqualizer);
 
   // 8D audio settings
@@ -507,7 +525,10 @@ function MusicPlayer({
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className={expanded ? "music-player player-expanded" : "music-player"}>
+    <div
+  className={expanded ? "music-player player-expanded" : "music-player"}
+   onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}
+>
       <audio
         ref={audioRef}
         crossOrigin="anonymous"
@@ -528,7 +549,19 @@ function MusicPlayer({
       />
 
       {/* COMPACT PLAYER */}
-      <div className="player-song-info">
+     <div
+  className="player-song-info"
+  onClick={() => setExpanded(true)}
+  role="button"
+  tabIndex={0}
+  aria-label="Open expanded music player"
+  onKeyDown={(event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setExpanded(true);
+    }
+  }}
+>
         <img src={image} alt={`${title} cover`} />
 
         <div className="player-song-copy">

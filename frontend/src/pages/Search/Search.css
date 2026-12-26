@@ -1,6 +1,404 @@
- .search-page { width:100%; min-width:0; }
-.search-page > p { color:var(--text-secondary); margin-bottom:26px; }
-.search-page h2 { font-size:20px; margin:24px 0 18px; }
-.search-page .music-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr)); gap:20px; }
-.search-page .music-grid > p { grid-column:1/-1; color:var(--text-secondary); padding:20px 0; }
-@media(max-width:640px) { .search-page .music-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+/* =========================================
+   MINLIGHT MUSIC — PREMIUM SEARCH PAGE
+   DARK PURPLE / GLASSMORPHISM REDESIGN
+   ========================================= */
+
+.search-page {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0 48px;
+  color: #f8f5ff;
+  font-family: "Poppins", sans-serif;
+  animation: searchPageEnter 0.45s ease both;
+}
+
+.search-page *,
+.search-page *::before,
+.search-page *::after {
+  box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.search-page-header {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 34px;
+  margin-bottom: 34px;
+  border: 1px solid rgba(168, 115, 255, 0.17);
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(139, 92, 246, 0.27),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 10% 100%,
+      rgba(91, 33, 182, 0.19),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #191126 0%, #100d19 65%, #171024 100%);
+  box-shadow:
+    0 16px 45px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.search-page-header::after {
+  content: "♫";
+  position: absolute;
+  right: 45px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-12deg);
+  color: rgba(184, 139, 255, 0.09);
+  font-size: clamp(110px, 16vw, 190px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.search-eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 11px;
+  color: #b68aff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.search-page-header h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  line-height: 1.2;
+}
+
+.search-page-header > p:last-child {
+  position: relative;
+  z-index: 1;
+  margin: 12px 0 0;
+  color: #aaa0bc;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* EMPTY SEARCH STATE */
+
+.search-empty-state {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  padding: 42px 22px;
+  overflow: hidden;
+  border: 1px solid rgba(167, 139, 250, 0.13);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(124, 58, 237, 0.12),
+      transparent 55%
+    ),
+    rgba(19, 15, 29, 0.72);
+  text-align: center;
+}
+
+.search-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 23px;
+  border: 1px solid rgba(183, 139, 255, 0.24);
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(139, 92, 246, 0.23),
+    rgba(91, 33, 182, 0.09)
+  );
+  box-shadow: 0 12px 35px rgba(109, 40, 217, 0.13);
+  color: #c4a5ff;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.search-empty-state h2 {
+  margin: 0 0 9px;
+  color: #f7f3ff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.search-empty-state p {
+  max-width: 400px;
+  margin: 0;
+  color: #948ba5;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* RESULTS HEADER */
+
+.search-results {
+  width: 100%;
+  min-width: 0;
+}
+
+.search-results-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.search-results-heading .search-eyebrow {
+  margin-bottom: 7px;
+}
+
+.search-results-heading h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.search-result-count {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 30px;
+  background: rgba(139, 92, 246, 0.1);
+  color: #c4a5ff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* MUSIC GRID */
+
+.search-page .music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+  gap: 22px;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.search-page .music-grid > * {
+  min-width: 0;
+}
+
+/* LOADING / ERROR / EMPTY RESULTS */
+
+.search-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  padding: 30px 20px;
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  border-radius: 22px;
+  background: rgba(19, 15, 29, 0.72);
+  text-align: center;
+}
+
+.search-status p {
+  margin: 12px 0 0;
+  color: #a69bb8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.search-loading-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(167, 139, 250, 0.17);
+  border-top-color: #a78bfa;
+  border-right-color: #c084fc;
+  border-radius: 50%;
+  animation: searchSpin 0.8s linear infinite;
+}
+
+.search-no-results > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: rgba(139, 92, 246, 0.12);
+  color: #b794ff;
+  font-size: 30px;
+}
+
+.search-no-results h3 {
+  margin: 0;
+  color: #f3edff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.search-no-results p {
+  margin-top: 8px;
+}
+
+.search-error {
+  border-color: rgba(248, 113, 113, 0.2);
+  background: rgba(127, 29, 29, 0.08);
+}
+
+.search-error p {
+  color: #fca5a5;
+}
+
+/* ANIMATIONS */
+
+@keyframes searchSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes searchPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .search-page-header {
+    padding: 30px 26px;
+  }
+
+  .search-page .music-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+    gap: 17px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  .search-page {
+    padding-top: 3px;
+    padding-bottom: 30px;
+  }
+
+  .search-page-header {
+    padding: 27px 21px;
+    margin-bottom: 25px;
+    border-radius: 20px;
+  }
+
+  .search-page-header::after {
+    right: 12px;
+    font-size: 110px;
+  }
+
+  .search-page-header h1 {
+    max-width: 80%;
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  .search-page-header > p:last-child {
+    max-width: 85%;
+    font-size: 11px;
+  }
+
+  .search-empty-state {
+    min-height: 270px;
+    padding: 30px 17px;
+    border-radius: 19px;
+  }
+
+  .search-empty-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 21px;
+    font-size: 39px;
+  }
+
+  .search-empty-state h2 {
+    font-size: 17px;
+  }
+
+  .search-empty-state p {
+    font-size: 11px;
+  }
+
+  .search-results-heading {
+    align-items: center;
+    margin-bottom: 19px;
+  }
+
+  .search-results-heading h2 {
+    font-size: 20px;
+  }
+
+  .search-result-count {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .search-page .music-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .search-status {
+    min-height: 205px;
+    border-radius: 18px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .search-page-header {
+    padding: 23px 17px;
+  }
+
+  .search-page-header h1 {
+    font-size: 26px;
+  }
+
+  .search-page .music-grid {
+    gap: 10px;
+  }
+
+  .search-results-heading h2 {
+    font-size: 18px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .search-page,
+  .search-loading-spinner {
+    animation: none;
+  }
+}

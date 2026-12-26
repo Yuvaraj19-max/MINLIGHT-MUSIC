@@ -1,50 +1,9 @@
-/* MINLIGHT MUSIC — responsive layout foundation */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-:root {
-  font-family: 'Poppins', sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
+/* =========================================
+   MINLIGHT MUSIC — RESPONSIVE DESIGN
+   ========================================= */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  width: 100%;
-  max-width: 100%;
-  min-height: 100%;
-}
-
-html {
-  overflow-x: hidden;
-}
-
-body,
-button,
-input,
-textarea,
-select {
-  font-family: 'Poppins', sans-serif !important;
-}
-
-body {
-  margin: 0;
-  overflow-x: hidden;
-}
-
-button,
-input,
-textarea,
-select {
-  max-width: 100%;
-}
-
+/* Shared responsive safeguards */
 .app-container,
 .app-main,
 .main-content {
@@ -56,14 +15,17 @@ select {
   padding-bottom: 150px;
 }
 
-img,
-video,
-canvas,
-svg {
+button,
+input,
+textarea,
+select {
   max-width: 100%;
 }
 
-/* Tablet: retain a readable sidebar while reducing page gutters. */
+/* =========================================
+   TABLET
+   ========================================= */
+
 @media (min-width: 641px) and (max-width: 900px) {
   .sidebar {
     width: 190px !important;
@@ -80,8 +42,12 @@ svg {
   }
 }
 
-/* Mobile: compact navigation and prevent horizontal page overflow. */
+/* =========================================
+   MOBILE
+   ========================================= */
+
 @media (max-width: 640px) {
+  /* Compact sidebar */
   .sidebar {
     width: 62px !important;
     min-width: 62px !important;
@@ -140,6 +106,7 @@ svg {
     padding: 8px 0 !important;
   }
 
+  /* Navbar */
   .navbar {
     min-height: 58px !important;
     padding: 0 9px !important;
@@ -183,6 +150,7 @@ svg {
     flex-basis: 32px !important;
   }
 
+  /* Page content */
   .main-content {
     min-width: 0;
     padding: 15px 10px 130px !important;
@@ -198,12 +166,14 @@ svg {
     max-width: 100%;
   }
 
+  /* Music cards */
   .music-card,
   .song-card,
   .album-card {
     min-width: 0 !important;
   }
 
+  /* YouTube search */
   .youtube-music-search {
     flex-direction: column;
   }
@@ -214,6 +184,10 @@ svg {
     width: 100%;
   }
 }
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
 
 @media (max-width: 380px) {
   .sidebar {
@@ -236,19 +210,12 @@ svg {
   }
 }
 
+/* =========================================
+   DESKTOP
+   ========================================= */
+
 @media (min-width: 901px) {
   .main-content {
     padding-bottom: 145px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

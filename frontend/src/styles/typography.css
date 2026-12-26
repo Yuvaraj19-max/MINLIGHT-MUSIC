@@ -1,33 +1,57 @@
+/* =========================================
+   MINLIGHT MUSIC — GLOBAL TYPOGRAPHY
+   ========================================= */
 
-/* Typography system */
-
-body {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+:root {
+  font-family: "Poppins", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
-/* Main headings */
-h1, h2, h3, h4 {
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--text-primary);
+  font-family: "Poppins", sans-serif;
   font-weight: 700;
   line-height: 1.2;
 }
 
-/* Paragraphs */
 p {
   color: var(--text-secondary);
   font-weight: 400;
 }
 
-/* Small text */
 small {
   font-size: 12px;
   color: var(--text-secondary);
 }
 
-/* Buttons */
 button {
   font-size: 14px;
   font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  color: var(--text-primary);
 }

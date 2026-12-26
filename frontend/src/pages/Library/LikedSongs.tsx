@@ -1,4 +1,3 @@
-
 import type { Song } from "../../data/songs";
 import MusicCard from "../../components/music/MusicCard";
 import "./LikedSongs.css";
@@ -20,13 +19,57 @@ function LikedSongs({
 
   return (
     <section className="liked-songs-page">
-      <div className="page-heading">
-        <h1>❤️ Your Favourites</h1>
-        <p>Your liked songs in one place.</p>
+      <div className="liked-hero">
+        <div className="liked-hero-content">
+          <span className="liked-eyebrow">YOUR PERSONAL COLLECTION</span>
+
+          <h1>Liked Songs</h1>
+
+          <p>
+            All the music you love, together in one place. Your favourites,
+            always within reach.
+          </p>
+
+          <div className="liked-hero-meta">
+            <span className="liked-heart-icon">♥</span>
+            <span>
+              {favouriteSongs.length}{" "}
+              {favouriteSongs.length === 1 ? "song" : "songs"} saved
+            </span>
+          </div>
+
+          {favouriteSongs.length > 0 && (
+            <button
+              className="liked-play-all"
+              onClick={() => onPlay(favouriteSongs[0], favouriteSongs)}
+            >
+              <span>▶</span>
+              Play All
+            </button>
+          )}
+        </div>
+
+        <div className="liked-hero-art">
+          <div className="liked-art-glow" />
+          <div className="liked-art-circle">
+            <span>♥</span>
+          </div>
+          <div className="liked-art-spark spark-one">✦</div>
+          <div className="liked-art-spark spark-two">✧</div>
+        </div>
+      </div>
+
+      <div className="liked-section-heading">
+        <div>
+          <span className="liked-section-label">YOUR MUSIC</span>
+          <h2>Favourite Tracks</h2>
+        </div>
+
+        <span className="liked-count">{favouriteSongs.length} TRACKS</span>
       </div>
 
       {favouriteSongs.length > 0 ? (
-        <div className="music-grid">
+        <div className="liked-music-grid">
           {favouriteSongs.map((song) => (
             <MusicCard
               key={song.id}
@@ -41,9 +84,14 @@ function LikedSongs({
           ))}
         </div>
       ) : (
-        <p className="liked-empty-message">
-          You haven't liked any songs yet. Tap the heart on a song to add it here.
-        </p>
+        <div className="liked-empty">
+          <div className="liked-empty-icon">♡</div>
+          <h2>Your collection is waiting</h2>
+          <p>
+            You haven't liked any songs yet. Explore your music and tap the
+            heart on songs you love.
+          </p>
+        </div>
       )}
     </section>
   );

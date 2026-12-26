@@ -1,4 +1,4 @@
-
+import "./Albums.css";
 import { useEffect, useState } from "react";
 import MusicCard from "../../components/music/MusicCard";
 import type { Song } from "../../data/songs";
@@ -35,9 +35,7 @@ function Albums({
         const data = await getAlbums();
         setAlbums(data);
       } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Unable to load albums."
-        );
+        setError(err instanceof Error ? err.message : "Unable to load albums.");
       } finally {
         setLoading(false);
       }
@@ -66,7 +64,7 @@ function Albums({
       setAlbumSongs(mappedSongs);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Unable to load album songs."
+        err instanceof Error ? err.message : "Unable to load album songs.",
       );
     } finally {
       setSongsLoading(false);
