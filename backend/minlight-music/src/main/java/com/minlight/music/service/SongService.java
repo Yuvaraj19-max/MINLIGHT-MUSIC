@@ -81,6 +81,11 @@ public class SongService {
         song.setDescription(request.getDescription());
         song.setAudioUrl(request.getAudioUrl().trim());
         song.setCoverImage(request.getCoverImage());
+        song.setAudioUrl(
+                fileStorageService.normalizeAudioUrl(request.getAudioUrl()));
+
+        song.setCoverImage(
+        fileStorageService.normalizeCoverUrl(request.getCoverImage()));
         song.setLyrics(request.getLyrics());
         song.setYoutubeVideoId(request.getYoutubeVideoId());
         song.setDurationSeconds(request.getDurationSeconds());
@@ -117,15 +122,22 @@ public class SongService {
 
     private void ensureSongOwnerOrAdmin(Song song) {
         var authentication = SecurityContextHolder.getContext().getAuthentication();
+
         if (authentication == null || !authentication.isAuthenticated()
                 || "anonymousUser".equals(authentication.getPrincipal())) {
             throw new AccessDeniedException("Authentication is required");
         }
+
         boolean isAdmin = authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
         if (isAdmin)
             return;
+
+        if (isAdmin) {
+            return;
+        }
         User currentUser = getAuthenticatedUser();
+
         if (song.getSubmittedBy() == null
                 || !song.getSubmittedBy().getId().equals(currentUser.getId())) {
             throw new AccessDeniedException(

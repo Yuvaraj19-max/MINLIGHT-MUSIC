@@ -1,4 +1,3 @@
-
 import "./MusicCard.css";
 
 interface MusicCardProps {

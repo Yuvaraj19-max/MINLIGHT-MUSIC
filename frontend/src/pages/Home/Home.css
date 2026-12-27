@@ -9,6 +9,8 @@
   padding: 4px 0 52px;
   font-family: "Poppins", sans-serif;
   color: var(--text-primary, #f5f0ff);
+  padding-bottom: 48px;
+  font-family: "Poppins", sans-serif;
 }
 
 .home-page *,
@@ -16,7 +18,6 @@
 .home-page *::after {
   box-sizing: border-box;
 }
-
 /* =========================================================
    WELCOME SECTION
    ========================================================= */
@@ -80,7 +81,37 @@
   letter-spacing: -0.5px;
   margin: 0 0 18px;
 }
+/* Welcome */
+.home-welcome {
+  min-width: 0;
+  margin-bottom: 40px;
+}
+.welcome-subtitle {
+  color: var(--accent-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.home-welcome h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  line-height: 1.25;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.home-welcome p {
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
 
+/* Featured hero */
+.featured-section {
+  min-width: 0;
+}
+.featured-section h2 {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
 .featured-card {
   min-height: 300px;
   padding: 42px 46px;
@@ -101,6 +132,14 @@
       transparent 42%
     ),
     linear-gradient(115deg, #170f28 0%, #30204e 48%, #171022 100%);
+  border-radius: var(--radius-lg, 22px);
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(167, 139, 250, 0.35),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #25143f, #48217b, #171025);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -258,6 +297,40 @@
   width: 265px;
   height: 265px;
   right: 10%;
+.featured-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 490px;
+  min-width: 0;
+}
+.featured-copy > p:first-child {
+  color: #d4c4ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.featured-card h2 {
+  color: white;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.12;
+  margin: 0 0 10px;
+}
+.featured-card h2 span {
+  color: #c4b5fd;
+}
+.featured-copy > p:not(:first-child) {
+  max-width: 390px;
+  color: #ddd3f3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.hero-vinyl {
+  position: absolute;
+  z-index: 1;
+  width: 245px;
+  height: 245px;
+  right: 9%;
   top: 50%;
   transform: translateY(-50%) rotateX(17deg) rotateY(-22deg) rotateZ(-16deg);
   border-radius: 50%;
@@ -472,7 +545,136 @@
   line-height: 1.75;
   margin: 10px 0 0;
 }
+}
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.featured-card button {
+  min-height: 42px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 30px;
+  background: var(--accent-purple);
+  color: white;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+.featured-card button:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+.featured-card button:focus-visible,
+.audius-search-form button:focus-visible,
+.audius-play-button:focus-visible,
+.audius-load-more:focus-visible {
+  outline: 2px solid #ddd2ff;
+  outline-offset: 3px;
+}
+.featured-card button span {
+  margin-left: 10px;
+}
+.featured-card .featured-audius-button {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(221, 208, 255, 0.35);
+  backdrop-filter: blur(8px);
+}
+.featured-card .featured-audius-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
 
+/* Uploaded songs */
+.trending-section {
+  margin-top: 40px;
+  width: 100%;
+  min-width: 0;
+}
+.trending-section h2 {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.section-heading-row h2 {
+  margin: 0;
+}
+.section-eyebrow {
+  color: var(--accent-light);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0 0 7px;
+}
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 22px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 24px;
+}
+.music-grid > * {
+  min-width: 0;
+}
+.music-state,
+.no-results {
+  color: var(--text-secondary);
+  padding: 12px 0;
+}
+
+/* Audius discovery library */
+.audius-library {
+  margin-top: 38px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 20, 48, 0.78),
+    rgba(16, 13, 27, 0.78)
+  );
+  box-shadow: 0 16px 45px rgba(5, 3, 12, 0.18);
+}
+.audius-library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  min-width: 0;
+}
+.audius-heading-copy {
+  min-width: 0;
+}
+.audius-heading-copy h2 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: -0.4px;
+}
+.audius-heading-icon {
+  color: #c4b5fd;
+  font-size: 27px;
+  margin-right: 8px;
+}
+.audius-description {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 9px 0 0;
+}
 .audius-search-form {
   display: flex;
   align-items: center;
@@ -585,7 +787,6 @@
   border-color: rgba(196, 181, 253, 0.3);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
 }
-
 .audius-artwork-wrap {
   position: relative;
   overflow: hidden;
@@ -617,8 +818,8 @@
 .audius-play-button {
   position: absolute;
   z-index: 2;
-  right: 11px;
-  bottom: 11px;
+  right: 12px;
+  bottom: 12px;
   width: 43px;
   height: 43px;
   display: grid;
@@ -631,6 +832,15 @@
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
   opacity: 0.96;
+
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(124, 58, 237, 0.5);
+  opacity: 0.94;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -641,15 +851,24 @@
   box-shadow: 0 8px 27px rgba(124, 58, 237, 0.68);
 }
 
+.audius-play-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 7px 25px rgba(124, 58, 237, 0.65);
+}
 .audius-source-tag {
   position: absolute;
   z-index: 2;
   top: 9px;
   left: 9px;
+
   padding: 5px 8px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 7px;
   background: rgba(15, 10, 24, 0.7);
+  padding: 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(15, 10, 24, 0.62);
   color: #e4d9ff;
   font-size: 8px;
   font-weight: 800;
@@ -658,7 +877,7 @@
 }
 
 .audius-track-info {
-  padding: 12px 3px 5px;
+  padding: 12px 3px 4px;
   min-width: 0;
 }
 
@@ -666,10 +885,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin: 0 0 6px;
+  margin: 0 0 5px;
   color: var(--text-primary, #fff);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .audius-track-info p {
@@ -697,7 +916,6 @@
 .audius-error {
   color: #fca5a5;
 }
-
 .audius-loader {
   flex: 0 0 auto;
   width: 19px;
@@ -707,13 +925,11 @@
   border-radius: 50%;
   animation: audius-spin 0.8s linear infinite;
 }
-
 @keyframes audius-spin {
   to {
     transform: rotate(360deg);
   }
 }
-
 .audius-loading-more {
   text-align: center;
   color: var(--text-secondary, #a69bb9);
@@ -728,7 +944,17 @@
   justify-content: center;
   padding-top: 27px;
 }
-
+.audius-loading-more {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 15px 0 0;
+}
+.audius-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 25px;
+}
 .audius-load-more {
   display: inline-flex;
   align-items: center;
@@ -770,12 +996,30 @@
     flex-direction: column;
     gap: 18px;
   }
-
+  }
   .audius-search-form {
     width: 100%;
     min-width: 0;
   }
 
+  .audius-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 14px;
+  }
+
+  .featured-card {
+    padding: 35px 30px;
+    gap: 18px;
+  }
+  .featured-copy {
+    max-width: 440px;
+  .audius-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 13px;
+  }
+  .featured-card {
+    padding: 30px;
+  }
   .audius-grid {
     grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     gap: 14px;
@@ -793,32 +1037,6 @@
 
   .featured-copy {
     max-width: 440px;
-  }
-}
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 600px) {
-  .home-page {
-    padding: 2px 0 32px;
-  }
-
-  .home-welcome {
-    margin-bottom: 27px;
-  }
-
-  .welcome-subtitle {
-    font-size: 9px;
-    letter-spacing: 2px;
-    margin-bottom: 11px;
-  }
-
-  .home-welcome h1 {
-    font-size: 27px;
-    line-height: 1.25;
-    letter-spacing: -0.8px;
   }
 
   .home-welcome p {
@@ -928,7 +1146,74 @@
     padding: 4px;
     border-radius: 12px;
   }
-
+    padding-bottom: 30px;
+  }
+  .home-welcome {
+    margin-bottom: 25px;
+  }
+  .home-welcome h1 {
+    font-size: 25px;
+    line-height: 1.3;
+  }
+  .featured-section h2,
+  .trending-section h2 {
+    font-size: 19px;
+  }
+  .featured-card {
+    min-height: 265px;
+    padding: 22px 19px;
+    border-radius: 18px;
+  }
+  .featured-card h2 {
+    max-width: 270px;
+    font-size: 25px;
+  }
+  .hero-vinyl {
+    width: 135px;
+    height: 135px;
+    right: -25px;
+    top: 78%;
+    opacity: 0.55;
+  }
+  .featured-copy {
+    max-width: 100%;
+  }
+  .featured-copy > p:not(:first-child) {
+    max-width: 225px;
+  }
+  .featured-actions {
+    max-width: 230px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .featured-card button {
+    min-height: 40px;
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+  .music-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .audius-library {
+    margin-top: 28px;
+    padding: 16px 12px;
+    border-radius: 17px;
+  }
+  .audius-library-header {
+    margin-bottom: 18px;
+  }
+  .audius-heading-copy h2 {
+    font-size: 19px;
+  }
+  .audius-description {
+    line-height: 1.55;
+  }
+  .audius-search-form {
+    gap: 5px;
+    padding: 4px;
+  }
   .audius-search-icon {
     padding-left: 5px;
     font-size: 19px;
@@ -944,11 +1229,19 @@
     font-size: 10px;
   }
 
+  .audius-search-form input {
+    font-size: 11px;
+  }
+  .audius-search-form button {
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
   .audius-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-
   .audius-track-card {
     padding: 7px;
     border-radius: 13px;
@@ -958,12 +1251,53 @@
     border-radius: 9px;
   }
 
-  .audius-play-button {
-    width: 36px;
-    height: 36px;
-    right: 7px;
-    bottom: 7px;
-    font-size: 14px;
+  .audius-artwork-wrap {
+  .audius-search-form input {
+    font-size: 11px;
+  }
+
+  .audius-search-form button {
+    min-height: 36px;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
+  .audius-track-info h3 {
+    font-size: 11px;
+  }
+
+  .audius-track-info p {
+    font-size: 10px;
+  }
+
+  .audius-load-more-wrap {
+    padding-top: 20px;
+  }
+
+  }
+  .audius-track-info {
+    padding-top: 9px;
+  }
+  .audius-track-info h3 {
+    font-size: 11px;
+  }
+  .audius-track-info p {
+    font-size: 10px;
+  }
+
+  .audius-artwork-wrap {
+    border-radius: 9px;
+  }
+  .home-welcome h1 {
+    font-size: 24px;
+  }
+
+  .featured-card {
+    padding-inline: 16px;
+  }
+
+  .featured-card h2 {
+    font-size: 24px;
   }
 
   .audius-source-tag {
@@ -988,17 +1322,22 @@
   .audius-load-more-wrap {
     padding-top: 20px;
   }
-
-  .audius-load-more {
-    width: 100%;
+  .audius-track-card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
   }
-}
 
-/* =========================================================
-   SMALL PHONES
-   ========================================================= */
+  .audius-track-info {
+    padding: 0;
+  }
 
-@media (max-width: 380px) {
+  .featured-card h2 {
+    font-size: 22px;
+  }
+  .audius-track-info {
+    padding: 0;
   .home-welcome h1 {
     font-size: 24px;
   }
@@ -1021,52 +1360,11 @@
 
   .audius-grid {
     gap: 8px;
-  }
-
-  .audius-track-card {
-    padding: 6px;
-  }
-}
-
-/* Very narrow screens */
-
-@media (max-width: 320px) {
-  .music-grid,
-  .audius-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .audius-track-card {
-    display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
-  }
-
-  .audius-track-info {
+  }  .audius-track-info {
     padding: 0;
   }
 
   .featured-card h2 {
     font-size: 22px;
-  }
-}
-
-/* =========================================================
-   ACCESSIBILITY
-   ========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-vinyl,
-  .audius-loader {
-    animation: none;
-  }
-
-  .audius-track-card,
-  .audius-artwork,
-  .audius-play-button,
-  .audius-load-more,
-  .featured-card button {
-    transition: none;
   }
 }

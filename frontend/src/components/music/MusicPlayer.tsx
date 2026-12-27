@@ -97,7 +97,7 @@ function MusicPlayer({
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.6);
   const [expanded, setExpanded] = useState(false);
-
+  
   // Mobile/tablet swipe gestures for the music player.
   const touchStartY = useRef<number | null>(null);
 
@@ -107,16 +107,10 @@ function MusicPlayer({
 
   const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
     if (touchStartY.current === null) return;
-
-    const touchEndY = event.changedTouches[0].clientY;
-    const difference = touchStartY.current - touchEndY;
+    const difference = touchStartY.current - event.changedTouches[0].clientY;
 
     if (Math.abs(difference) > 60) {
-      if (difference > 0) {
-        setExpanded(true);
-      } else {
-        setExpanded(false);
-      }
+      setExpanded(difference > 0);
     }
 
     touchStartY.current = null;
@@ -556,8 +550,20 @@ function MusicPlayer({
       />
 
       {/* COMPACT PLAYER */}
-      <div className="player-song-info">
-  <img src={image} alt={`${title} cover`} />
+  <div
+  className="player-song-info"
+  onClick={() => setExpanded(true)}
+  role="button"
+  tabIndex={0}
+  aria-label="Open expanded music player"
+  onKeyDown={(event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setExpanded(true);
+    }
+  }}
+>
+        <img src={image} alt={`${title} cover`} />
 
         
   <div className="player-song-copy">

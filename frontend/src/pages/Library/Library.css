@@ -34,6 +34,11 @@
   border-radius: 25px;
   background:
     radial-gradient(ellipse at 80% 50%, rgba(126, 63, 242, 0.23), transparent 48%),
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(126, 63, 242, 0.23),
+      transparent 48%
+    ),
     linear-gradient(115deg, #171027 0%, #211438 55%, #171027 100%);
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
 }
@@ -118,6 +123,9 @@
   cursor: pointer;
   box-shadow: 0 7px 23px rgba(137, 82, 239, 0.25);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .library-hero-button:hover {
@@ -175,6 +183,11 @@
   border-radius: 50%;
   background:
     repeating-radial-gradient(circle, transparent 0 9px, rgba(255, 255, 255, 0.08) 10px 11px),
+    repeating-radial-gradient(
+      circle,
+      transparent 0 9px,
+      rgba(255, 255, 255, 0.08) 10px 11px
+    ),
     linear-gradient(145deg, #a36aff, #5427a7 65%, #25133d);
   box-shadow:
     0 0 45px rgba(151, 94, 255, 0.35),
@@ -221,6 +234,13 @@
 @keyframes library-disc-float {
   0%, 100% { transform: translateY(0) rotate(-5deg); }
   50% { transform: translateY(-8px) rotate(5deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
 }
 
 /* =========================================
@@ -244,6 +264,14 @@
   border-radius: 17px;
   background: linear-gradient(135deg, rgba(35, 25, 53, 0.95), rgba(23, 17, 36, 0.95));
   transition: transform 0.25s ease, border-color 0.25s ease;
+    background: linear-gradient(
+    135deg,
+    rgba(35, 25, 53, 0.95),
+    rgba(23, 17, 36, 0.95)
+  );
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .library-stat-card:hover {
@@ -342,6 +370,9 @@
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .library-see-all:hover {
@@ -376,6 +407,9 @@
   font-family: inherit;
   cursor: pointer;
   transition: transform 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .library-quick-card:hover {
@@ -393,6 +427,27 @@
 
 .quick-blue {
   background: linear-gradient(120deg, rgba(56, 115, 184, 0.22), rgba(29, 48, 75, 0.48));
+  background: linear-gradient(
+    120deg,
+    rgba(111, 65, 187, 0.23),
+    rgba(49, 30, 76, 0.48)
+  );
+}
+
+.quick-pink {
+  background: linear-gradient(
+    120deg,
+    rgba(191, 65, 124, 0.2),
+    rgba(65, 30, 54, 0.48)
+  );
+}
+
+.quick-blue {
+  background: linear-gradient(
+    120deg,
+    rgba(56, 115, 184, 0.22),
+    rgba(29, 48, 75, 0.48)
+  );
 }
 
 .library-quick-icon {
@@ -463,6 +518,9 @@
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .library-song-row:hover {
@@ -523,6 +581,9 @@
   font-size: 11px;
   opacity: 0.7;
   transition: background 0.2s ease, opacity 0.2s ease;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .library-song-row:hover .library-row-play {
@@ -555,6 +616,10 @@
   font-family: inherit;
   cursor: pointer;
   transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .library-mini-card:hover {
@@ -599,6 +664,9 @@
   opacity: 0;
   transform: translateY(5px);
   transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
@@ -638,6 +706,11 @@
   border-radius: 10px;
   background:
     radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.2), transparent 35%),
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(255, 255, 255, 0.2),
+      transparent 35%
+    ),
     linear-gradient(145deg, #8651db, #32175f);
 }
 
@@ -964,6 +1037,51 @@
 
   .library-mini-card {
     padding: 9px;
+  }
+
+  .library-mini-card > strong {
+    font-size: 11px;
+  }
+
+  .library-mini-card > small {
+    font-size: 9px;
+  }
+
+  .library-mini-play {
+    width: 30px;
+    height: 30px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .library-empty {
+    min-height: 155px;
+    padding: 23px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .library-hero h1 {
+    font-size: 29px;
+  }
+
+  .library-hero-art {
+    right: -90px;
+    opacity: 0.25;
+  }
+
+  .library-stat-card {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-page *,
+  .library-page *::before,
+  .library-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
   .library-mini-card > strong {

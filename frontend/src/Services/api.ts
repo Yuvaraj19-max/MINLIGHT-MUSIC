@@ -13,7 +13,8 @@ const API_BASE_URL =
 // Relative paths remain relative when running local Docker.
 function normalizeMediaUrls(value: unknown): unknown {
   if (Array.isArray(value)) {
-    return value.map((item) => normalizeMediaUrls(item));
+    return value.map(normalizeMediaUrls);
+
   }
 
   if (value && typeof value === "object") {
@@ -80,7 +81,6 @@ export async function apiRequest<T>(
   }
 
   const responseText = await response.text();
-
   let result: unknown = null;
 
   if (responseText.trim()) {
