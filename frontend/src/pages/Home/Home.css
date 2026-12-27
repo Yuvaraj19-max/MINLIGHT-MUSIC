@@ -1368,3 +1368,39 @@
     font-size: 22px;
   }
 }
+/* =====================================
+   DESKTOP & TABLET CARD SIZE FIX
+   Mobile styles remain unchanged
+===================================== */
+
+/* Tablets */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .music-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .music-card {
+    padding: 9px;
+  }
+
+  .music-card-info h3 {
+    font-size: 13px;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1025px) and (max-width: 1399px) {
+  .music-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Large laptop / desktop */
+@media (min-width: 1400px) {
+  .music-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
