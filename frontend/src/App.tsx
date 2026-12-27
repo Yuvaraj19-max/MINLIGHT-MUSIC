@@ -113,6 +113,7 @@ function App() {
   const [authPage, setAuthPage] = useState<AuthPage>(getAuthPageFromPath());
   const [profile, setProfile] = useState<UserProfile>(readProfile);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(readSession);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [autoplay, setAutoplay] = useState<boolean>(readAutoplay);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -153,6 +154,11 @@ function App() {
         };
 
         setProfile(updatedProfile);
+        setIsAdmin(
+          backendProfile.roles?.some((role: string) =>
+            ["ADMIN", "ROLE_ADMIN"].includes(role.toUpperCase()),
+          ) ?? false,
+        );
         localStorage.setItem("minlightProfile", JSON.stringify(updatedProfile));
       } catch (error) {
         if (!cancelled) {
@@ -754,6 +760,7 @@ function App() {
 
     // Clear account-specific data so it cannot remain visible to the next user.
     setIsAuthenticated(false);
+    setIsAdmin(false);
     setProfile(defaultProfile);
     setFavoriteSongs([]);
     setRecentlyPlayed([]);
@@ -865,6 +872,7 @@ setActivePage(page as Page);
         activePage={sidebarActivePage}
         onNavigate={handleNavigate}
         isAuthenticated={isAuthenticated}
+        isAdmin={isAdmin}
       />
 
       <div className="app-main">
@@ -979,7 +987,7 @@ setActivePage(page as Page);
               {activePage === "settings" && <Settings />}
               {activePage === "help" && <Help />}
               {activePage === "artist" && <ArtistStudio />}
-              {activePage === "admin" && <AdminDashboard />}
+              {activePage === "admin" && isAdmin && <AdminDashboard />}
             </>
           )}
         </main>

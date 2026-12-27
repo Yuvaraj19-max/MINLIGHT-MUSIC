@@ -1,5 +1,5 @@
 
-import './MusicCard.css';
+import "./MusicCard.css";
 
 interface MusicCardProps {
   title: string;
@@ -18,37 +18,46 @@ function MusicCard({
   onPlay,
   isLiked,
   onToggleLike,
-  onAddToPlaylist
+  onAddToPlaylist,
 }: MusicCardProps) {
   return (
-<div
-  className="music-card"
-  onClick={onPlay}
-  style={{ cursor: "pointer" }}
->
-
-      <div className="music-card-artwork">
-
+    <article className="music-card">
+      <div
+        className="music-card-artwork"
+        onClick={onPlay}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onPlay();
+          }
+        }}
+        aria-label={`Play ${title}`}
+      >
         <img
           src={image}
-          alt={title}
+          alt={`${title} album artwork`}
           className="music-card-image"
+          loading="lazy"
         />
+
+        <div className="music-card-image-overlay" />
 
         <button
           className="music-play-button"
           onClick={(event) => {
-  event.stopPropagation();
-  onPlay();
-}}
+            event.stopPropagation();
+            onPlay();
+          }}
           aria-label={`Play ${title}`}
           type="button"
         >
-          ▶
+          <span>▶</span>
         </button>
 
         <button
-          className={`music-like-button ${isLiked ? 'liked' : ''}`}
+          className={`music-like-button ${isLiked ? "liked" : ""}`}
           onClick={(event) => {
             event.stopPropagation();
             onToggleLike();
@@ -56,29 +65,24 @@ function MusicCard({
           aria-label={isLiked ? `Unlike ${title}` : `Like ${title}`}
           type="button"
         >
-          {isLiked ? '❤️' : '🤍'}
+          {isLiked ? "♥" : "♡"}
         </button>
-
-        <button
-          className="music-add-button"
-          onClick={(event) => {
-            event.stopPropagation();
-            onAddToPlaylist();
-          }}
-          aria-label={`Add ${title} to playlist`}
-          type="button"
-        >
-          +
-        </button>
-
       </div>
 
       <div className="music-card-info">
-        <h3>{title}</h3>
-        <p>{artist}</p>
-      </div>
+        <h3 title={title}>{title}</h3>
+        <p title={artist}>{artist}</p>
 
-    </div>
+        <button
+          className="music-add-button"
+          onClick={onAddToPlaylist}
+          type="button"
+        >
+          <span>＋</span>
+          Add to playlist
+        </button>
+      </div>
+    </article>
   );
 }
 

@@ -1236,3 +1236,184 @@
     gap: 15px !important;
   }
 }
+
+
+/* MOBILE + TABLET — COLLAPSED NOW PLAYING BAR */
+.mobile-player-play { display: none; }
+
+@media (max-width: 900px) {
+  .music-player:not(.player-expanded) {
+    left: 62px !important;
+    right: 0 !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    min-height: 68px !important;
+    height: 68px !important;
+    padding: 8px 10px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 38px 34px !important;
+    grid-template-rows: 1fr !important;
+    align-items: center !important;
+    gap: 8px !important;
+    border: 1px solid #a78bfa55 !important;
+    border-radius: 17px !important;
+    background: rgba(22, 15, 35, 0.97) !important;
+    box-shadow: 0 10px 35px #0008 !important;
+  }
+
+  .music-player:not(.player-expanded) .player-song-info {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .music-player:not(.player-expanded) .player-song-info img {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+
+  .music-player:not(.player-expanded) .player-song-info h4 { max-width: 100%; font-size: 12px; }
+  .music-player:not(.player-expanded) .player-song-info p { max-width: 100%; font-size: 10px; }
+
+  .music-player:not(.player-expanded) .player-controls,
+  .music-player:not(.player-expanded) .player-volume {
+    display: none !important;
+  }
+
+  .music-player:not(.player-expanded) .mobile-player-play {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b18aff, #7138df);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .music-player:not(.player-expanded) .player-expand-button {
+    position: static !important;
+    grid-column: 3;
+    grid-row: 1;
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
+  }
+
+  .music-player.player-expanded {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 1500 !important;
+    padding: 18px 16px max(30px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .music-player.player-expanded .mobile-player-play { display: none !important; }
+  .music-player.player-expanded .player-expanded-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .music-player.player-expanded .player-expanded-artwork img {
+    width: min(68vw, 320px) !important;
+  }
+
+  .music-player.player-expanded .player-expanded-song-details { text-align: center !important; }
+  .music-player.player-expanded .player-expanded-controls { max-width: 100% !important; }
+}
+
+@media (max-width: 640px) {
+  .music-player:not(.player-expanded) {
+    left: 62px !important;
+    min-height: 64px !important;
+    height: 64px !important;
+    padding: 7px 8px !important;
+    grid-template-columns: minmax(0, 1fr) 34px 30px !important;
+    gap: 6px !important;
+  }
+
+  .music-player:not(.player-expanded) .player-song-info img {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .music-player:not(.player-expanded) .player-expand-button {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+@media (max-width: 380px) {
+  .music-player:not(.player-expanded) { left: 54px !important; }
+}
+/* MOBILE + TABLET — FULL WIDTH COMPACT PLAYER */
+@media (max-width: 900px) {
+  .music-player:not(.player-expanded) {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+  }
+}
+/* Swipe-only player: no expand/close affordance buttons. */
+.player-expand-button,
+.player-close-button {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  .music-player {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0;
+    min-height: 88px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    gap: 9px;
+    touch-action: pan-y;
+  }
+  .player-song-info {
+    width: 31%;
+    gap: 8px;
+  }
+  .player-song-info img {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+  }
+  .player-controls {
+    gap: 5px;
+  }
+  .control-buttons {
+    gap: 12px;
+  }
+  .control-buttons button:nth-child(3) {
+    width: 40px;
+    height: 40px;
+  }
+  .player-volume {
+    display: none;
+  }
+  .player-progress {
+    gap: 5px;
+  }
+  .player-progress span {
+    min-width: 27px;
+    font-size: 9px;
+  }
+  .player-expanded-content {
+    gap: 18px;
+  }
+  .player-expanded-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .player-expanded-artwork img {
+    width: min(72vw, 320px);
+  }
+}

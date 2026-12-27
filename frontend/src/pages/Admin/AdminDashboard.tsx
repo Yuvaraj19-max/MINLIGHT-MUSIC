@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import "./AdminDashboard.css";
+import AdminAlbumManager from "./AdminAlbumManager";
 import {
   getPendingSongs,
   approveSong,
@@ -123,6 +124,8 @@ function AdminDashboard() {
           <small>Saved to backend</small>
         </article>
       </div>
+
+      <AdminAlbumManager />
 
       <div className="admin-review-card">
         <div className="admin-review-header">

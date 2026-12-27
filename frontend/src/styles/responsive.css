@@ -82,67 +82,9 @@ svg {
 
 /* Mobile: compact navigation and prevent horizontal page overflow. */
 @media (max-width: 640px) {
-  .sidebar {
-    width: 62px !important;
-    min-width: 62px !important;
-    padding: 13px 6px 9px !important;
-    gap: 12px !important;
-  }
-
-  .sidebar-brand {
-    justify-content: center !important;
-    padding: 0 !important;
-  }
-
-  .brand-copy,
-  .sidebar-group h4,
-  .sidebar-link-label,
-  .sidebar-active-dot,
-  .sidebar-bottom .sidebar-version,
-  .sidebar-auth-link span:last-child {
-    display: none !important;
-  }
-
-  .sidebar-scroll {
-    min-height: 0;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    scrollbar-width: none;
-  }
-
-  .sidebar-scroll::-webkit-scrollbar {
-    display: none;
-  }
-
-  .sidebar-group {
-    margin: 5px 0 11px !important;
-  }
-
-  .sidebar-group nav {
-    gap: 4px !important;
-  }
-
-  .sidebar-link {
-    width: 100%;
-    min-height: 42px !important;
-    justify-content: center !important;
-    padding: 0 !important;
-  }
-
-  .sidebar-link-icon {
-    width: auto !important;
-    flex: none !important;
-    font-size: 19px !important;
-  }
-
-  .sidebar-auth-link {
-    justify-content: center !important;
-    padding: 8px 0 !important;
-  }
-
   .navbar {
     min-height: 58px !important;
-    padding: 0 9px !important;
+    padding: 0 9px 0 62px !important;
     gap: 7px !important;
   }
 

@@ -98,6 +98,30 @@ function MusicPlayer({
   const [volume, setVolume] = useState(0.6);
   const [expanded, setExpanded] = useState(false);
 
+  // Mobile/tablet swipe gestures for the music player.
+  const touchStartY = useRef<number | null>(null);
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchStartY.current = event.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartY.current === null) return;
+
+    const touchEndY = event.changedTouches[0].clientY;
+    const difference = touchStartY.current - touchEndY;
+
+    if (Math.abs(difference) > 60) {
+      if (difference > 0) {
+        setExpanded(true);
+      } else {
+        setExpanded(false);
+      }
+    }
+
+    touchStartY.current = null;
+  };
+
   const [equalizer, setEqualizer] = useState<EqualizerBand>(getSavedEqualizer);
 
   // 8D audio settings
@@ -507,7 +531,11 @@ function MusicPlayer({
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className={expanded ? "music-player player-expanded" : "music-player"}>
+    <div
+      className={expanded ? "music-player player-expanded" : "music-player"}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       <audio
         ref={audioRef}
         crossOrigin="anonymous"
@@ -529,13 +557,14 @@ function MusicPlayer({
 
       {/* COMPACT PLAYER */}
       <div className="player-song-info">
-        <img src={image} alt={`${title} cover`} />
+  <img src={image} alt={`${title} cover`} />
 
-        <div className="player-song-copy">
-          <h4>{title}</h4>
-          <p>{artist}</p>
-        </div>
-      </div>
+        
+  <div className="player-song-copy">
+    <h4>{title}</h4>
+    <p>{artist}</p>
+  </div>
+</div>
 
       <div className="player-controls">
         <div className="control-buttons">
@@ -617,28 +646,18 @@ function MusicPlayer({
 
       <button
         type="button"
-        className="player-expand-button"
-        onClick={() => setExpanded((value) => !value)}
-        aria-label={expanded ? "Close expanded player" : "Open expanded player"}
-        aria-expanded={expanded}
+        className="mobile-player-play"
+        onClick={() => void togglePlay()}
+        aria-label={isPlaying ? "Pause" : "Play"}
       >
-        {expanded ? "×" : "⤢"}
+        {isPlaying ? "Ⅱ" : "▶"}
       </button>
 
       {/* EXPANDED PLAYER */}
       {expanded && (
         <section className="player-expanded-content" aria-label="Now playing">
           <div className="player-expanded-topbar">
-            <button
-              type="button"
-              className="player-close-button"
-              onClick={() => setExpanded(false)}
-              aria-label="Close expanded player"
-            >
-              ↓
-            </button>
-
-            <span>NOW PLAYING</span>
+            <span>SWIPE DOWN TO CLOSE</span>
 
             <span className="player-topbar-spacer" aria-hidden="true" />
           </div>

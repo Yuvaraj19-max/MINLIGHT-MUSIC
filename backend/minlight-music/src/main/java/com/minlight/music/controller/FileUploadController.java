@@ -32,6 +32,16 @@ public class FileUploadController {
         );
     }
 
+    // Album artwork is deliberately separated from ordinary song-cover uploads.
+    // SecurityConfig restricts this endpoint to ROLE_ADMIN.
+    @PostMapping("/album-cover")
+    public ResponseEntity<Map<String, String>> uploadAlbumCover(
+            @RequestParam("file") MultipartFile file
+    ) throws IOException {
+        String fileUrl = fileStorageService.storeCover(file);
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("fileUrl", fileUrl));
+    }
+
     @PostMapping("/cover")
     public ResponseEntity<Map<String, String>> uploadCover(
             @RequestParam("file") MultipartFile file

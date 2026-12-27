@@ -1,4 +1,3 @@
-
 export interface ApiResponse<T> {
   success: boolean;
   message: string;
@@ -6,8 +5,44 @@ export interface ApiResponse<T> {
 }
 
 const TOKEN_KEY = "minlightToken";
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "/api";
+
+// Convert Railway media paths into complete backend URLs.
+// Relative paths remain relative when running local Docker.
+function normalizeMediaUrls(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => normalizeMediaUrls(item));
+  }
+
+  if (value && typeof value === "object") {
+    const result: Record<string, unknown> = {};
+
+    for (const [key, item] of Object.entries(
+      value as Record<string, unknown>
+    )) {
+      if (
+        typeof item === "string" &&
+        ["audioUrl", "coverImage", "image"].includes(key) &&
+        (item.startsWith("/uploads/") || item.startsWith("/api/"))
+      ) {
+        const backendOrigin = new URL(
+          API_BASE_URL,
+          window.location.origin
+        ).origin;
+
+        result[key] = new URL(item, backendOrigin).toString();
+      } else {
+        result[key] = normalizeMediaUrls(item);
+      }
+    }
+
+    return result;
+  }
+
+  return value;
+}
 
 export async function apiRequest<T>(
   endpoint: string,
@@ -58,18 +93,18 @@ export async function apiRequest<T>(
     }
   }
 
-if (!response.ok) {
-  console.error("DELETE/API ERROR:", {
-    status: response.status,
-    responseText,
-    result,
-  });
+  if (!response.ok) {
+    console.error("DELETE/API ERROR:", {
+      status: response.status,
+      responseText,
+      result,
+    });
 
-  throw new Error(
-    (result as { message?: string } | null)?.message ||
-      `Request failed with status ${response.status}`
-  );
-}
+    throw new Error(
+      (result as { message?: string } | null)?.message ||
+        `Request failed with status ${response.status}`
+    );
+  }
 
   if (!result) {
     return {
@@ -78,11 +113,8 @@ if (!response.ok) {
       data: undefined as T,
     };
   }
-  
 
-  return result as ApiResponse<T>;
-
-  
+  return normalizeMediaUrls(result) as ApiResponse<T>;
 }
 
 export interface AudiusTrack {
@@ -104,7 +136,9 @@ export async function getAudiusTrack(
   );
 
   if (!response.success || !response.data) {
-    throw new Error(response.message || "Failed to fetch Audius track");
+    throw new Error(
+      response.message || "Failed to fetch Audius track"
+    );
   }
 
   return response.data;

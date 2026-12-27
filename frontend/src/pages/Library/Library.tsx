@@ -1,6 +1,6 @@
-import type { Song } from '../../data/songs';
-import type { Playlist } from '../../types/playlist';
-import './Library.css';
+import type { Song } from "../../data/songs";
+import type { Playlist } from "../../types/playlist";
+import "./Library.css";
 
 interface LibraryProps {
   recentlyPlayed: Song[];
@@ -17,64 +17,103 @@ function Library({
   songs,
   playlists,
   onPlay,
-  onNavigate
+  onNavigate,
 }: LibraryProps) {
-  const favouriteSongs = songs.filter((song) =>
-    likedSongs.includes(song.id)
-  );
+  const favouriteSongs = songs.filter((song) => likedSongs.includes(song.id));
 
   const recentSongs = recentlyPlayed.slice(0, 4);
   const favouritePreview = favouriteSongs.slice(0, 4);
   const playlistPreview = playlists.slice(0, 4);
 
   return (
-    <div className="library-page">
-      <header className="library-header">
-        <div>
-          <span className="library-eyebrow">YOUR MUSIC SPACE</span>
-          <h1>Your Library</h1>
-          <p>Your music, your collections, all in one place.</p>
-        </div>
-      </header>
+    <main className="library-page">
+      {/* Hero */}
+      <section className="library-hero">
+        <div className="library-hero-content">
+          <span className="library-eyebrow">YOUR PERSONAL MUSIC WORLD</span>
+          <h1>
+            Your Library<span>.</span>
+          </h1>
+          <p>
+            Everything you love, collected in one place. Revisit your favourites
+            and continue your musical journey.
+          </p>
 
-      {/* Library statistics */}
+          <div className="library-hero-meta">
+            <span>♫</span>
+            <strong>{songs.length}</strong> songs available
+            <i />
+            <strong>{playlists.length}</strong> playlists
+          </div>
+
+          <button
+            className="library-hero-button"
+            onClick={() => onNavigate("playlists")}
+            type="button"
+          >
+            Explore Collections <span>→</span>
+          </button>
+        </div>
+
+        <div className="library-hero-art">
+          <div className="library-art-glow" />
+          <div className="library-art-ring library-ring-one" />
+          <div className="library-art-ring library-ring-two" />
+          <div className="library-art-disc">
+            <div className="library-disc-center">♫</div>
+          </div>
+          <span className="library-art-star star-one">✦</span>
+          <span className="library-art-star star-two">✧</span>
+          <span className="library-art-star star-three">✦</span>
+        </div>
+      </section>
+
+      {/* Statistics */}
       <section className="library-stats">
-        <div className="library-stat-card">
-          <span className="library-stat-icon">🎧</span>
+        <div className="library-stat-card stat-purple">
+          <div className="library-stat-icon">🎧</div>
           <div>
             <h2>{recentlyPlayed.length}</h2>
             <p>Recently Played</p>
+            <small>Your listening history</small>
           </div>
         </div>
 
-        <div className="library-stat-card">
-          <span className="library-stat-icon">❤️</span>
+        <div className="library-stat-card stat-pink">
+          <div className="library-stat-icon">♥</div>
           <div>
             <h2>{favouriteSongs.length}</h2>
             <p>Liked Songs</p>
+            <small>Your favourite tracks</small>
           </div>
         </div>
 
-        <div className="library-stat-card">
-          <span className="library-stat-icon">♫</span>
+        <div className="library-stat-card stat-blue">
+          <div className="library-stat-icon">♫</div>
           <div>
             <h2>{playlists.length}</h2>
             <p>Playlists</p>
+            <small>Your personal collections</small>
           </div>
         </div>
       </section>
 
-      {/* Quick navigation */}
+      {/* Quick Access */}
       <section className="library-quick-section">
-        <h2>Quick Access</h2>
+        <div className="library-section-heading">
+          <div>
+            <span className="library-section-label">JUMP RIGHT IN</span>
+            <h2>Quick Access</h2>
+          </div>
+        </div>
 
         <div className="library-quick-grid">
           <button
             className="library-quick-card quick-purple"
-            onClick={() => onNavigate('recent')}
+            onClick={() => onNavigate("recent")}
             type="button"
           >
-            <span>🎧</span>
+            <span className="library-quick-icon">🎧</span>
             <div>
               <strong>Recently Played</strong>
               <small>Listen again</small>
@@ -84,10 +123,10 @@ function Library({
 
           <button
             className="library-quick-card quick-pink"
-            onClick={() => onNavigate('favourites')}
+            onClick={() => onNavigate("favourites")}
             type="button"
           >
-            <span>❤️</span>
+            <span className="library-quick-icon">♥</span>
             <div>
               <strong>Favourites</strong>
               <small>Your liked music</small>
@@ -97,10 +136,10 @@ function Library({
 
           <button
             className="library-quick-card quick-blue"
-            onClick={() => onNavigate('playlists')}
+            onClick={() => onNavigate("playlists")}
             type="button"
           >
-            <span>♫</span>
+            <span className="library-quick-icon">♫</span>
             <div>
               <strong>Your Playlists</strong>
               <small>Your collections</small>
@@ -114,15 +153,19 @@ function Library({
       <section className="library-section">
         <div className="library-section-heading">
           <div>
+            <span className="library-section-label">
+              PICK UP WHERE YOU LEFT OFF
+            </span>
             <h2>Recently Played</h2>
-            <p>Pick up where you left off.</p>
+            <p>Your latest listening sessions.</p>
           </div>
 
           <button
-            onClick={() => onNavigate('recent')}
+            className="library-see-all"
+            onClick={() => onNavigate("recent")}
             type="button"
           >
-            See all →
+            See all <span>→</span>
           </button>
         </div>
 
@@ -136,7 +179,7 @@ function Library({
                 type="button"
               >
                 <span className="library-song-number">
-                  {index + 1}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <img src={song.image} alt={song.title} />
@@ -151,9 +194,11 @@ function Library({
             ))}
           </div>
         ) : (
-          <p className="library-empty">
-            No listening history yet. Start playing music!
-          </p>
+          <div className="library-empty">
+            <span>♫</span>
+            <h3>Your listening journey starts here</h3>
+            <p>Play some music and your recent tracks will appear here.</p>
+          </div>
         )}
       </section>
 
@@ -161,15 +206,17 @@ function Library({
       <section className="library-section">
         <div className="library-section-heading">
           <div>
+            <span className="library-section-label">SAVED WITH LOVE</span>
             <h2>Liked Songs</h2>
             <p>Your personal favourites.</p>
           </div>
 
           <button
-            onClick={() => onNavigate('favourites')}
+            className="library-see-all"
+            onClick={() => onNavigate("favourites")}
             type="button"
           >
-            See all →
+            See all <span>→</span>
           </button>
         </div>
 
@@ -182,45 +229,57 @@ function Library({
                 onClick={() => onPlay(song, favouriteSongs)}
                 type="button"
               >
-                <img src={song.image} alt={song.title} />
+                <div className="library-mini-image">
+                  <img src={song.image} alt={song.title} />
+                  <span className="library-mini-play">▶</span>
+                </div>
                 <strong>{song.title}</strong>
                 <small>{song.artist}</small>
               </button>
             ))}
           </div>
         ) : (
-          <p className="library-empty">
-            No liked songs yet. Tap the heart on a song to save it.
-          </p>
+          <div className="library-empty">
+            <span>♥</span>
+            <h3>No favourites yet</h3>
+            <p>Tap the heart on any song to add it to your collection.</p>
+          </div>
         )}
       </section>
 
-      {/* Created Playlists */}
+      {/* Playlists */}
       <section className="library-section">
         <div className="library-section-heading">
           <div>
+            <span className="library-section-label">MADE BY YOU</span>
             <h2>Your Playlists</h2>
             <p>Collections created by you.</p>
           </div>
 
           <button
-            onClick={() => onNavigate('playlists')}
+            className="library-see-all"
+            onClick={() => onNavigate("playlists")}
             type="button"
           >
-            See all →
+            See all <span>→</span>
           </button>
         </div>
 
         {playlistPreview.length > 0 ? (
           <div className="library-mini-grid">
-            {playlistPreview.map((playlist) => (
+            {playlistPreview.map((playlist, index) => (
               <button
                 className="library-mini-card library-playlist-card"
                 key={playlist.id}
-                onClick={() => onNavigate('playlists')}
+                onClick={() => onNavigate("playlists")}
                 type="button"
               >
-                <div className="library-playlist-cover">♫</div>
+                <div
+                  className={`library-playlist-cover playlist-cover-${index % 4}`}
+                >
+                  <span>♫</span>
+                  <i>✦</i>
+                </div>
                 <strong>{playlist.name}</strong>
                 <small>{playlist.songs.length} songs</small>
               </button>
@@ -228,17 +287,16 @@ function Library({
           </div>
         ) : (
           <div className="library-empty playlist-empty">
-            <p>You haven't created any playlists yet.</p>
-            <button
-              onClick={() => onNavigate('playlists')}
-              type="button"
-            >
+            <span>♫</span>
+            <h3>Create your first playlist</h3>
+            <p>Organise your favourite tracks into your own collections.</p>
+            <button onClick={() => onNavigate("playlists")} type="button">
               + Create Playlist
             </button>
           </div>
         )}
       </section>
-    </div>
+    </main>
   );
 }
 
