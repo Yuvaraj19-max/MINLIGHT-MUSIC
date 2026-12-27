@@ -1,0 +1,148 @@
+
+/* =================================
+   MINLIGHT MUSIC - ALBUM MANAGER
+   Desktop and Tablet styling
+================================= */
+
+@media (min-width: 601px) {
+
+  .admin-album-manager {
+    padding: 30px;
+  }
+
+  .admin-album-manager h2,
+  .admin-album-manager h3 {
+    color: #f5f0ff;
+    margin-bottom: 10px;
+  }
+
+  .admin-album-manager p {
+    color: #aaa0bd;
+    line-height: 1.6;
+  }
+
+  /* Form layout */
+
+  .admin-album-manager .album-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 850px;
+    margin-top: 25px;
+  }
+
+  .admin-album-manager .album-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #e9e1f8;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .admin-album-manager .album-form input,
+  .admin-album-manager .album-form select,
+  .admin-album-manager .album-form textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 14px;
+    border: 1px solid #44345e;
+    border-radius: 10px;
+    outline: none;
+    background: #21182f;
+    color: #f5efff;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .admin-album-manager .album-form textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .admin-album-manager .album-form input:focus,
+  .admin-album-manager .album-form select:focus,
+  .admin-album-manager .album-form textarea:focus {
+    border-color: #a477ff;
+    box-shadow: 0 0 0 3px rgba(164, 119, 255, 0.15);
+  }
+
+  /* File upload */
+
+  .admin-album-manager .album-form input[type="file"] {
+    cursor: pointer;
+    padding: 9px;
+  }
+
+  .admin-album-manager .album-form input[type="file"]::file-selector-button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin-right: 12px;
+    background: #7445d9;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* Description spans full width */
+
+  .admin-album-manager .album-form label:has(textarea) {
+    grid-column: 1 / -1;
+  }
+
+  /* Submit buttons */
+
+  .admin-album-manager .album-form button {
+    grid-column: 1 / -1;
+    min-height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #7445d9, #a16aff);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .admin-album-manager .album-form button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(132, 76, 230, 0.3);
+  }
+
+  .admin-album-manager .album-form button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Track form */
+
+  .admin-album-manager .track-form {
+    margin-top: 18px;
+  }
+
+  /* Status messages */
+
+  .admin-album-manager [role="alert"] {
+    color: #ff8585;
+    grid-column: 1 / -1;
+  }
+
+  .admin-album-manager [role="status"] {
+    color: #71e5a2;
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* Tablet */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .admin-album-manager {
+    padding: 22px;
+  }
+
+  .admin-album-manager .album-form {
+    grid-template-columns: 1fr;
+  }
+}

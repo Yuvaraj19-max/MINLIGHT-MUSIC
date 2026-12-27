@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import "./AdminDashboard.css";
 import AdminAlbumManager from "./AdminAlbumManager";
+
 import {
   getPendingSongs,
   approveSong,
   rejectSong,
 } from "../../Services/adminService";
+
 import type { Song } from "../../Services/songService";
 
 function AdminDashboard() {
@@ -21,11 +23,14 @@ function AdminDashboard() {
     try {
       setLoading(true);
       setError("");
+
       const data = await getPendingSongs();
       setSongs(data);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Unable to load pending songs."
+        err instanceof Error
+          ? err.message
+          : "Unable to load pending songs."
       );
     } finally {
       setLoading(false);
@@ -37,17 +42,23 @@ function AdminDashboard() {
 
     void getPendingSongs()
       .then((data) => {
-        if (active) setSongs(data);
+        if (active) {
+          setSongs(data);
+        }
       })
       .catch((err: unknown) => {
         if (active) {
           setError(
-            err instanceof Error ? err.message : "Unable to load pending songs."
+            err instanceof Error
+              ? err.message
+              : "Unable to load pending songs."
           );
         }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       });
 
     return () => {
@@ -75,6 +86,7 @@ function AdminDashboard() {
       );
 
       setSelected(null);
+
       setSuccess(
         status === "Approved"
           ? "Song approved successfully."
@@ -82,7 +94,9 @@ function AdminDashboard() {
       );
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Unable to update song status."
+        err instanceof Error
+          ? err.message
+          : "Unable to update song status."
       );
     } finally {
       setProcessingId(null);
@@ -91,6 +105,8 @@ function AdminDashboard() {
 
   return (
     <section className="admin-page">
+
+      {/* Dashboard Header */}
       <header className="admin-heading">
         <div>
           <span className="admin-eyebrow">CONTROL ROOM</span>
@@ -99,25 +115,32 @@ function AdminDashboard() {
             Review creator submissions and manage the music catalogue workflow.
           </p>
         </div>
-        <span className="admin-preview-pill">LIVE BACKEND</span>
+
+        <span className="admin-preview-pill">
+          LIVE BACKEND
+        </span>
       </header>
 
+      {/* Dashboard Stats */}
       <div className="admin-stats">
         <article>
           <span>Pending submissions</span>
           <strong>{songs.length}</strong>
           <small>Awaiting a decision</small>
         </article>
+
         <article className="stat-pending">
           <span>Pending review</span>
           <strong>{songs.length}</strong>
           <small>Awaiting approval</small>
         </article>
+
         <article className="stat-approved">
           <span>Approval actions</span>
           <strong>Live</strong>
           <small>Saved to backend</small>
         </article>
+
         <article className="stat-rejected">
           <span>Review actions</span>
           <strong>Live</strong>
@@ -125,13 +148,18 @@ function AdminDashboard() {
         </article>
       </div>
 
+      {/* Album Management */}
       <AdminAlbumManager />
 
+      {/* Pending Songs */}
       <div className="admin-review-card">
+
         <div className="admin-review-header">
           <div>
             <h2>Pending song submissions</h2>
-            <p>Review tracks and update their approval status.</p>
+            <p>
+              Review tracks and update their approval status.
+            </p>
           </div>
 
           <button
@@ -139,7 +167,7 @@ function AdminDashboard() {
             onClick={() => void loadPendingSongs()}
             disabled={loading}
           >
-            Refresh
+            {loading ? "Loading..." : "Refresh"}
           </button>
         </div>
 
@@ -159,14 +187,19 @@ function AdminDashboard() {
         ) : (
           <div className="admin-submission-list">
             {songs.map((song) => (
-              <article className="admin-submission" key={song.id}>
+              <article
+                className="admin-submission"
+                key={song.id}
+              >
                 <div className="submission-art">♫</div>
 
                 <div className="submission-main">
                   <strong>{song.title}</strong>
+
                   <span>
                     {song.artistName} · {song.genreName}
                   </span>
+
                   <small>Song ID: {song.id}</small>
                 </div>
 
@@ -186,6 +219,7 @@ function AdminDashboard() {
         )}
       </div>
 
+      {/* Review Modal */}
       {selected && (
         <div
           className="review-modal-backdrop"
@@ -210,7 +244,10 @@ function AdminDashboard() {
               ×
             </button>
 
-            <span className="admin-eyebrow">SUBMISSION REVIEW</span>
+            <span className="admin-eyebrow">
+              SUBMISSION REVIEW
+            </span>
+
             <h2 id="review-title">{selected.title}</h2>
 
             <p className="review-artist">
@@ -234,23 +271,35 @@ function AdminDashboard() {
               ♫ <span>{selected.audioUrl}</span>
             </div>
 
-            <p>Duration: {selected.durationSeconds} seconds</p>
+            <p>
+              Duration: {selected.durationSeconds} seconds
+            </p>
+
             <p>Genre: {selected.genreName}</p>
-            <p>Album ID: {selected.albumId ?? "No album"}</p>
+
+            <p>
+              Album ID: {selected.albumId ?? "No album"}
+            </p>
 
             <div className="review-actions">
               <button
                 className="reject-btn"
                 disabled={processingId === selected.id}
-                onClick={() => void updateStatus(selected.id, "Rejected")}
+                onClick={() =>
+                  void updateStatus(selected.id, "Rejected")
+                }
               >
-                {processingId === selected.id ? "Processing..." : "Reject"}
+                {processingId === selected.id
+                  ? "Processing..."
+                  : "Reject"}
               </button>
 
               <button
                 className="approve-btn"
                 disabled={processingId === selected.id}
-                onClick={() => void updateStatus(selected.id, "Approved")}
+                onClick={() =>
+                  void updateStatus(selected.id, "Approved")
+                }
               >
                 {processingId === selected.id
                   ? "Processing..."
