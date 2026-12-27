@@ -4,6 +4,22 @@ import "./MusicPlayer.css";
 import { apiRequest } from "../../Services/api";
 
 type RepeatMode = "off" | "all" | "one";
+type AudioMode = "original" | "studio" | "hall" | "cathedral" | "orbit" | "immersive";
+
+function createImpulseResponse(context: AudioContext, seconds: number, decay: number): AudioBuffer {
+  const length = Math.max(1, Math.floor(context.sampleRate * seconds));
+  const impulse = context.createBuffer(2, length, context.sampleRate);
+
+  for (let channel = 0; channel < impulse.numberOfChannels; channel += 1) {
+    const data = impulse.getChannelData(channel);
+    for (let index = 0; index < length; index += 1) {
+      const fade = Math.pow(1 - index / length, decay);
+      data[index] = (Math.random() * 2 - 1) * fade;
+    }
+  }
+
+  return impulse;
+}
 
 interface EqualizerBand {
   bass: number;
@@ -89,7 +105,11 @@ function MusicPlayer({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const filtersRef = useRef<BiquadFilterNode[]>([]);
-  const pannerRef = useRef<StereoPannerNode | null>(null);
+  const pannerRef = useRef<PannerNode | null>(null);
+  const convolverRef = useRef<ConvolverNode | null>(null);
+  const dryGainRef = useRef<GainNode | null>(null);
+  const wetGainRef = useRef<GainNode | null>(null);
+  const impulseResponsesRef = useRef<Record<string, AudioBuffer>>({});
   const equalizerRef = useRef<EqualizerBand>(defaultEqualizer);
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -118,9 +138,10 @@ function MusicPlayer({
 
   const [equalizer, setEqualizer] = useState<EqualizerBand>(getSavedEqualizer);
 
-  // 8D audio settings
-  const [eightDEnabled, setEightDEnabled] = useState(false);
-  const [eightDSpeed, setEightDSpeed] = useState(0.5);
+  // Spatial audio and room simulation settings.
+  const [audioMode, setAudioMode] = useState<AudioMode>("original");
+  const [spatialSpeed, setSpatialSpeed] = useState(0.12);
+  const [audioGraphReady, setAudioGraphReady] = useState(false);
 
   const [lyrics, setLyrics] = useState("");
   const [lyricsDraft, setLyricsDraft] = useState("");
@@ -175,7 +196,25 @@ function MusicPlayer({
         return filter;
       });
 
-      const panner = context.createStereoPanner();
+      const convolver = context.createConvolver();
+      const dryGain = context.createGain();
+      const wetGain = context.createGain();
+      const panner = context.createPanner();
+
+      // HRTF spatialization creates front/back and depth cues on headphones.
+      panner.panningModel = "HRTF";
+      panner.distanceModel = "inverse";
+      panner.refDistance = 1;
+      panner.maxDistance = 10000;
+      panner.rolloffFactor = 0;
+      panner.setPosition(0, 0, -1);
+
+      impulseResponsesRef.current = {
+        studio: createImpulseResponse(context, 0.75, 3.2),
+        hall: createImpulseResponse(context, 2.8, 2.1),
+        cathedral: createImpulseResponse(context, 5.5, 1.55),
+        immersive: createImpulseResponse(context, 3.2, 1.9),
+      };
 
       source.connect(filters[0]);
 
@@ -183,13 +222,22 @@ function MusicPlayer({
         filters[index].connect(filters[index + 1]);
       }
 
-      // Equalizer -> 8D stereo panner -> speakers
-      filters[filters.length - 1].connect(panner);
+      // Equalizer -> dry signal + convolution reverb -> HRTF spatializer -> output.
+      const equalizedOutput = filters[filters.length - 1];
+      equalizedOutput.connect(dryGain);
+      equalizedOutput.connect(convolver);
+      convolver.connect(wetGain);
+      dryGain.connect(panner);
+      wetGain.connect(panner);
       panner.connect(context.destination);
 
       audioContextRef.current = context;
       filtersRef.current = filters;
       pannerRef.current = panner;
+      convolverRef.current = convolver;
+      dryGainRef.current = dryGain;
+      wetGainRef.current = wetGain;
+      setAudioGraphReady(true);
 
       equalizerRef.current = getSavedEqualizer();
 
@@ -208,6 +256,35 @@ function MusicPlayer({
 
     if (audioContextRef.current.state === "suspended") {
       await audioContextRef.current.resume();
+    }
+  }, []);
+
+  const applyAudioMode = useCallback((mode: AudioMode) => {
+    const context = audioContextRef.current;
+    const dry = dryGainRef.current;
+    const wet = wetGainRef.current;
+    const convolver = convolverRef.current;
+    const panner = pannerRef.current;
+
+    if (!context || !dry || !wet || !convolver || !panner) return;
+
+    const presets: Record<AudioMode, { dry: number; wet: number; impulse: string; spatial: boolean }> = {
+      original: { dry: 1, wet: 0, impulse: "studio", spatial: false },
+      studio: { dry: 0.88, wet: 0.2, impulse: "studio", spatial: false },
+      hall: { dry: 0.7, wet: 0.42, impulse: "hall", spatial: false },
+      cathedral: { dry: 0.55, wet: 0.58, impulse: "cathedral", spatial: false },
+      orbit: { dry: 1, wet: 0, impulse: "studio", spatial: true },
+      immersive: { dry: 0.68, wet: 0.4, impulse: "immersive", spatial: true },
+    };
+    const preset = presets[mode];
+    const now = context.currentTime;
+
+    dry.gain.setTargetAtTime(preset.dry, now, 0.08);
+    wet.gain.setTargetAtTime(preset.wet, now, 0.08);
+    convolver.buffer = impulseResponsesRef.current[preset.impulse] ?? null;
+
+    if (!preset.spatial) {
+      panner.setPosition(0, 0, -1);
     }
   }, []);
 
@@ -341,54 +418,42 @@ function MusicPlayer({
     applyEqualizer(equalizer);
   }, [equalizer, applyEqualizer]);
 
-  // 8D stereo movement.
-  // Speed is measured in rotations per second.
+  // Apply room presets whenever the selected mode changes.
   useEffect(() => {
+    applyAudioMode(audioMode);
+  }, [audioMode, applyAudioMode]);
+
+  // HRTF orbit: move the virtual source around the listener in 3D space.
+  // This is more than left/right panning; headphones provide the clearest cues.
+  useEffect(() => {
+    const spatialMode = audioMode === "orbit" || audioMode === "immersive";
+    const context = audioContextRef.current;
     const panner = pannerRef.current;
 
-    if (!eightDEnabled || !panner || !audioContextRef.current) {
-      if (panner && audioContextRef.current) {
-        panner.pan.setTargetAtTime(
-          0,
-          audioContextRef.current.currentTime,
-          0.15,
-        );
-      }
+    if (!spatialMode || !audioGraphReady || !context || !panner) return;
 
-      return;
-    }
-
-    const context = audioContextRef.current;
     let animationFrame = 0;
     const startTime = context.currentTime;
+    const radius = 1.7;
 
     const animate = () => {
-      if (!audioContextRef.current || !pannerRef.current) return;
+      const activeContext = audioContextRef.current;
+      const activePanner = pannerRef.current;
+      if (!activeContext || !activePanner) return;
 
-      const elapsed = context.currentTime - startTime;
-
-      // Smooth movement from left to right and back.
-      const pan = Math.sin(elapsed * eightDSpeed * Math.PI * 2);
-
-      pannerRef.current.pan.setTargetAtTime(pan, context.currentTime, 0.04);
+      const elapsed = activeContext.currentTime - startTime;
+      const angle = elapsed * spatialSpeed * Math.PI * 2;
+      const x = Math.sin(angle) * radius;
+      const z = -Math.cos(angle) * radius;
+      const y = Math.sin(angle * 2) * 0.35;
+      activePanner.setPosition(x, y, z);
 
       animationFrame = window.requestAnimationFrame(animate);
     };
 
     animationFrame = window.requestAnimationFrame(animate);
-
-    return () => {
-      window.cancelAnimationFrame(animationFrame);
-
-      if (audioContextRef.current && pannerRef.current) {
-        pannerRef.current.pan.setTargetAtTime(
-          0,
-          audioContextRef.current.currentTime,
-          0.12,
-        );
-      }
-    };
-  }, [eightDEnabled, eightDSpeed]);
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [audioMode, spatialSpeed, audioGraphReady]);
 
   // Clean up audio context.
   useEffect(() => {
@@ -429,6 +494,7 @@ function MusicPlayer({
     if (audio.paused) {
       try {
         await initializeAudio();
+        applyAudioMode(audioMode);
         await audio.play();
       } catch (error) {
         console.error("Playback error:", error);
@@ -457,6 +523,7 @@ function MusicPlayer({
     const startPlayback = async () => {
       try {
         await initializeAudio();
+        applyAudioMode(audioMode);
 
         if (cancelled) return;
 
@@ -474,7 +541,7 @@ function MusicPlayer({
     return () => {
       cancelled = true;
     };
-  }, [audioUrl, playRequest, initializeAudio]);
+  }, [audioUrl, playRequest, initializeAudio, applyAudioMode, audioMode]);
 
   const handleSongEnded = () => {
     const audio = audioRef.current;
@@ -768,101 +835,79 @@ function MusicPlayer({
                 <span aria-hidden="true">+</span>
               </div>
 
-              {/* 8D AUDIO CONTROLS */}
+              {/* IMMERSIVE AUDIO CONTROLS */}
               <div className="eightd-panel">
                 <div className="eightd-header">
                   <div className="eightd-title">
                     <span className="eightd-icon">◉</span>
-
                     <div>
-                      <h3>8D Audio</h3>
-                      <p>Immersive stereo sound movement</p>
+                      <h3>Immersive Audio</h3>
+                      <p>Room acoustics and 3D headphone spatialization</p>
                     </div>
                   </div>
-
-                  <label className="eightd-switch">
-                    <input
-                      type="checkbox"
-                      checked={eightDEnabled}
-                      onChange={(event) =>
-                        setEightDEnabled(event.target.checked)
-                      }
-                      aria-label="Enable 8D audio"
-                    />
-
-                    <span className="eightd-switch-slider" />
-                  </label>
+                  <span className={`audio-mode-status ${audioMode !== "original" ? "is-active" : ""}`}>
+                    {audioMode === "original" ? "OFF" : "ON"}
+                  </span>
                 </div>
 
-                <div
-                  className={`eightd-visualizer ${
-                    eightDEnabled ? "eightd-active" : ""
-                  }`}
-                >
-                  <span className="eightd-side-label">LEFT</span>
-
+                <div className={`eightd-visualizer ${audioMode === "orbit" || audioMode === "immersive" ? "eightd-active" : ""}`}>
+                  <span className="eightd-side-label">FRONT</span>
                   <div className="eightd-orbit">
                     <div className="eightd-orbit-ring" />
                     <div className="eightd-orbit-ring inner" />
                     <span className="eightd-orbit-dot" />
-                    <span className="eightd-orbit-center">360°</span>
+                    <span className="eightd-orbit-center">3D</span>
                   </div>
-
-                  <span className="eightd-side-label">RIGHT</span>
+                  <span className="eightd-side-label">BEHIND</span>
                 </div>
 
-                <div className="eightd-speed-heading">
-                  <span>Rotation speed</span>
-                  <strong>{eightDSpeed.toFixed(1)}x</strong>
-                </div>
-
-                <div className="eightd-speed-presets">
-                  <button
-                    type="button"
-                    className={eightDSpeed === 0.2 ? "selected" : ""}
-                    onClick={() => setEightDSpeed(0.2)}
-                    aria-pressed={eightDSpeed === 0.2}
-                  >
-                    Slow
+                <div className="audio-mode-grid" role="group" aria-label="Audio environment">
+                  <button type="button" className={`audio-mode-button ${audioMode === "original" ? "selected" : ""}`} onClick={() => setAudioMode("original")} aria-pressed={audioMode === "original"}>
+                    <strong>Original</strong><span>Clean sound</span>
                   </button>
-
-                  <button
-                    type="button"
-                    className={eightDSpeed === 0.5 ? "selected" : ""}
-                    onClick={() => setEightDSpeed(0.5)}
-                    aria-pressed={eightDSpeed === 0.5}
-                  >
-                    Normal
+                  <button type="button" className={`audio-mode-button ${audioMode === "studio" ? "selected" : ""}`} onClick={() => setAudioMode("studio")} aria-pressed={audioMode === "studio"}>
+                    <strong>Studio Room</strong><span>Short reflections</span>
                   </button>
-
-                  <button
-                    type="button"
-                    className={eightDSpeed === 1.2 ? "selected" : ""}
-                    onClick={() => setEightDSpeed(1.2)}
-                    aria-pressed={eightDSpeed === 1.2}
-                  >
-                    Fast
+                  <button type="button" className={`audio-mode-button ${audioMode === "hall" ? "selected" : ""}`} onClick={() => setAudioMode("hall")} aria-pressed={audioMode === "hall"}>
+                    <strong>Large Hall</strong><span>Wide, open reverb</span>
+                  </button>
+                  <button type="button" className={`audio-mode-button ${audioMode === "cathedral" ? "selected" : ""}`} onClick={() => setAudioMode("cathedral")} aria-pressed={audioMode === "cathedral"}>
+                    <strong>Cathedral</strong><span>Long, deep tail</span>
+                  </button>
+                  <button type="button" className={`audio-mode-button ${audioMode === "orbit" ? "selected" : ""}`} onClick={() => setAudioMode("orbit")} aria-pressed={audioMode === "orbit"}>
+                    <strong>8D Orbit</strong><span>Moves around you</span>
+                  </button>
+                  <button type="button" className={`audio-mode-button ${audioMode === "immersive" ? "selected" : ""}`} onClick={() => setAudioMode("immersive")} aria-pressed={audioMode === "immersive"}>
+                    <strong>8D Immersive</strong><span>Orbit + large space</span>
                   </button>
                 </div>
 
-                <input
-                  type="range"
-                  className="eightd-speed-slider"
-                  min="0.1"
-                  max="1.5"
-                  step="0.1"
-                  value={eightDSpeed}
-                  onChange={(event) =>
-                    setEightDSpeed(Number(event.target.value))
-                  }
-                  disabled={!eightDEnabled}
-                  aria-label="8D rotation speed"
-                />
+                {(audioMode === "orbit" || audioMode === "immersive") && (
+                  <div className="spatial-speed-control">
+                    <div className="eightd-speed-heading">
+                      <span>Orbit speed</span>
+                      <strong>{spatialSpeed.toFixed(2)} rotations/sec</strong>
+                    </div>
+                    <input
+                      type="range"
+                      className="eightd-speed-slider"
+                      min="0.04"
+                      max="0.3"
+                      step="0.01"
+                      value={spatialSpeed}
+                      onChange={(event) => setSpatialSpeed(Number(event.target.value))}
+                      aria-label="3D orbit speed"
+                    />
+                  </div>
+                )}
 
                 <p className="eightd-description">
-                  {eightDEnabled
-                    ? "8D sound is enabled. Use stereo headphones for the best experience."
-                    : "Turn on 8D Audio to experience moving stereo sound."}
+                  {audioMode === "original" && "Original playback with no added room or spatial effect."}
+                  {audioMode === "studio" && "A close studio sound with subtle early reflections."}
+                  {audioMode === "hall" && "A spacious hall ambience with a longer, wider reverb tail."}
+                  {audioMode === "cathedral" && "A deep, long-decay reverberation inspired by a large cathedral."}
+                  {audioMode === "orbit" && "The virtual sound source travels around your head in 3D space. Stereo headphones are recommended."}
+                  {audioMode === "immersive" && "3D orbit movement blended with a spacious hall-like reverb. Headphones give the best result."}
                 </p>
               </div>
 

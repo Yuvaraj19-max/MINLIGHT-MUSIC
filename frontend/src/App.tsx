@@ -108,9 +108,18 @@ const getAuthPageFromPath = (): AuthPage => {
   return null;
 };
 
+// Visitors without a JWT must authenticate before entering the music app.
+// A token is stored in this browser's localStorage, not shared across devices.
+const getInitialAuthPage = (): AuthPage => {
+  const requestedAuthPage = getAuthPageFromPath();
+
+  if (requestedAuthPage) return requestedAuthPage;
+  return getToken() ? null : "login";
+};
+
 function App() {
   const [activePage, setActivePage] = useState<Page>("home");
-  const [authPage, setAuthPage] = useState<AuthPage>(getAuthPageFromPath());
+  const [authPage, setAuthPage] = useState<AuthPage>(getInitialAuthPage);
   const [profile, setProfile] = useState<UserProfile>(readProfile);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(readSession);
   const [isAdmin, setIsAdmin] = useState(false);

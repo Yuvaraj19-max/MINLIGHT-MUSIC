@@ -54,6 +54,16 @@ function Navbar({
 
   return (
     <header className="navbar">
+      <button
+        type="button"
+        className="navbar-mobile-brand"
+        onClick={() => navigate("home")}
+        aria-label="Minlight Music home"
+      >
+        <span className="navbar-mobile-brand-mark" aria-hidden="true">M</span>
+        <span>Minlight<span>Music</span></span>
+      </button>
+
       <div className="navbar-search-wrap">
         <span className="navbar-search-mark">⌕</span>
         <input
@@ -67,6 +77,14 @@ function Navbar({
       </div>
 
       <div className="navbar-actions">
+        <button
+          type="button"
+          className="navbar-mobile-search"
+          aria-label="Open music search"
+          onClick={() => navigate("search")}
+        >
+          ⌕
+        </button>
         <button
           className="navbar-icon-btn"
           aria-label="Notifications"

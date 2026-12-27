@@ -1404,3 +1404,199 @@
     gap: 20px;
   }
 }
+
+/* =========================================================
+   MOBILE DISCOVERY — compact streaming-app layout
+   Desktop and tablet layouts above this breakpoint stay intact.
+========================================================= */
+.mobile-discovery {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .home-page {
+    padding: 0 0 34px;
+  }
+
+  .mobile-discovery {
+    display: block;
+    margin: 0 0 24px;
+  }
+
+  .mobile-genre-row {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 2px 1px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-genre-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-genre-row button {
+    flex: 0 0 auto;
+    min-height: 35px;
+    padding: 0 17px;
+    border: 1px solid rgba(167, 139, 250, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    color: #d8cce9;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .mobile-genre-row button.is-active {
+    border-color: transparent;
+    background: linear-gradient(120deg, #f6c344, #e9a91b);
+    color: #251a08;
+    box-shadow: 0 5px 16px rgba(233, 169, 27, 0.2);
+  }
+
+  .mobile-home-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    margin-top: 5px;
+    padding: 5px 6px 5px 14px;
+    border: 1px solid rgba(167, 139, 250, 0.16);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  }
+
+  .mobile-home-search > span {
+    color: #a99bbd;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .mobile-home-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #f8f5ff;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .mobile-home-search input::placeholder {
+    color: #9a91a8;
+  }
+
+  .mobile-home-search button {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #a875ff, #7445d4);
+    color: #fff;
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  .home-welcome {
+    margin-bottom: 23px;
+    padding-top: 0;
+  }
+
+  .welcome-subtitle {
+    margin-bottom: 8px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .home-welcome h1 {
+    margin-bottom: 7px;
+    font-size: clamp(22px, 6vw, 27px) !important;
+    letter-spacing: -0.7px;
+  }
+
+  .home-welcome > p:last-child {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .featured-section > h2 {
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+
+  .featured-card {
+    min-height: 0;
+    padding: 20px 18px;
+    border-radius: 17px;
+  }
+
+  .featured-copy {
+    max-width: 100%;
+  }
+
+  .featured-copy h2 {
+    font-size: clamp(23px, 7vw, 30px);
+  }
+
+  .hero-vinyl {
+    opacity: 0.22;
+    transform: scale(0.72);
+    transform-origin: right center;
+  }
+
+  .trending-section {
+    margin-top: 27px;
+  }
+
+  .section-heading-row {
+    align-items: end;
+    gap: 10px;
+  }
+
+  .trending-section h2 {
+    font-size: 19px !important;
+  }
+
+  .home-view-all {
+    flex: 0 0 auto;
+    font-size: 11px;
+  }
+
+  .music-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .audius-library {
+    margin-top: 28px;
+    padding: 17px 13px;
+    border-radius: 17px;
+  }
+
+  .audius-library-header {
+    display: block;
+  }
+
+  .audius-heading-copy h2 {
+    font-size: 18px;
+  }
+
+  .audius-description {
+    font-size: 12px;
+  }
+
+  .audius-search-form {
+    display: none;
+  }
+
+  .audius-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

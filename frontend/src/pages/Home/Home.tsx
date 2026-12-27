@@ -76,6 +76,7 @@ function Home({
   const [audiusLoading, setAudiusLoading] = useState(true);
   const [audiusError, setAudiusError] = useState('');
   const [audiusQuery, setAudiusQuery] = useState('');
+  const [mobileSearchQuery, setMobileSearchQuery] = useState('');
   const [activeAudiusQuery, setActiveAudiusQuery] = useState('');
   const [audiusOffset, setAudiusOffset] = useState(0);
   const [audiusHasMore, setAudiusHasMore] = useState(false);
@@ -156,7 +157,7 @@ function Home({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const normalizedSearch = (searchQuery.trim() || mobileSearchQuery.trim()).toLowerCase();
   const filteredSongs = songs.filter((song) => {
     if (!normalizedSearch) return true;
     return (
@@ -182,14 +183,61 @@ function Home({
 
   function handleClearAudiusSearch() {
     setAudiusQuery('');
+    setMobileSearchQuery('');
     setActiveAudiusQuery('');
     setAudiusOffset(0);
     setAudiusSongs([]);
     void fetchAudiusTracks('', 0, false);
   }
 
+  function handleMobileSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const query = mobileSearchQuery.trim();
+    setAudiusQuery(query);
+    setActiveAudiusQuery(query);
+    setAudiusOffset(0);
+    setAudiusSongs([]);
+    void fetchAudiusTracks(query, 0, false);
+  }
+
+  function handleQuickGenre(genre: string) {
+    setMobileSearchQuery(genre);
+    setAudiusQuery(genre);
+    setActiveAudiusQuery(genre);
+    setAudiusOffset(0);
+    setAudiusSongs([]);
+    void fetchAudiusTracks(genre, 0, false);
+  }
+
   return (
     <main className="home-page">
+      <section className="mobile-discovery" aria-label="Discover music">
+        <div className="mobile-genre-row" aria-label="Quick music searches">
+          {['Telugu', 'Hindi', 'English', 'Tamil', 'Trending'].map((genre) => (
+            <button
+              type="button"
+              key={genre}
+              className={mobileSearchQuery.toLowerCase() === genre.toLowerCase() ? 'is-active' : ''}
+              onClick={() => handleQuickGenre(genre === 'Trending' ? '' : genre)}
+            >
+              {genre}
+            </button>
+          ))}
+        </div>
+
+        <form className="mobile-home-search" onSubmit={handleMobileSearch}>
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            value={mobileSearchQuery}
+            onChange={(event) => setMobileSearchQuery(event.target.value)}
+            placeholder="Search songs, artists, albums..."
+            aria-label="Search songs, artists and albums"
+          />
+          <button type="submit" aria-label="Search music">→</button>
+        </form>
+      </section>
+
       <section className="home-welcome" aria-labelledby="home-welcome-title">
         <p className="welcome-subtitle">YOUR SOUNDTRACK STARTS HERE</p>
         <h1 id="home-welcome-title">
