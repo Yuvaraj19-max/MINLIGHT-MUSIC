@@ -297,6 +297,7 @@
   width: 265px;
   height: 265px;
   right: 10%;
+}
 .featured-copy {
   position: relative;
   z-index: 2;
@@ -544,7 +545,6 @@
   font-size: 12px;
   line-height: 1.75;
   margin: 10px 0 0;
-}
 }
 .featured-actions {
   display: flex;
