@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import "./AdminDashboard.css";
 import AdminAlbumManager from "./AdminAlbumManager";
 
 import {
