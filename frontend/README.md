@@ -1,75 +1,60 @@
-# React + TypeScript + Vite
+﻿<p align="center">
+  <img src="public/Minlight%20Music_%20Your%20Neon%20Soundscape.png" alt="Minlight Music Banner" width="100%">
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<h1 align="center">🎵 Minlight Music</h1>
 
-Currently, two official plugins are available:
+<p align="center">
+  <strong>Your Music. Your Mood. Your World.</strong>
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<p align="center">
+  A modern music streaming platform built to bring your favorite music, playlists, and listening experience together.
+</p>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+- 🎧 Music streaming and audio playback
+- ❤️ Like and manage favorite songs
+- 🎵 Create and manage playlists
+- 🔍 Discover and search for music
+- 🎤 Artist uploads and submission history
+- 🛡️ Admin dashboard with song approval controls
+- 🎚️ Equalizer with multiple presets
+- 🌐 8D audio experience
+- 📱 Responsive design for desktop, tablet, and mobile
+- 🔐 User authentication and profiles
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Frontend**
+- React
+- TypeScript
+- Vite
+- CSS
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Backend**
+- Java 17
+- Spring Boot
+- Spring Security
+- JWT Authentication
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Database**
+- MySQL
 
-```
+**Deployment**
+- Netlify
+- Railway
+- Docker
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Live Application
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+[Open Minlight Music](https://minlightmusic.netlify.app)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 💜 Our Vision
 
-```
+Minlight Music is built to make music discovery and listening simple, immersive, and enjoyable.
+
+**Your Music. Your Mood. Your World.**
