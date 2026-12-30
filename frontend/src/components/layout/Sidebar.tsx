@@ -112,7 +112,7 @@ function Sidebar({
         </button>
 
         <div className="sidebar-scroll">
-          {groups.map((group) => ({ ...group, items: group.items.filter((item) => item.page !== 'admin' || isAdmin) })).map((group) => (
+          {groups.map((group) => ({ ...group, items: group.items.filter((item) => (item.page !== 'admin' || isAdmin) && (item.page !== 'recommendations' || isAuthenticated)) })).map((group) => (
             <section className="sidebar-group" key={group.title}>
               <h4>{group.title}</h4>
               <nav aria-label={group.title}>

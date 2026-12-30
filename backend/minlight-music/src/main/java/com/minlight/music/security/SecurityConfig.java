@@ -1,4 +1,3 @@
-
 package com.minlight.music.security;
 
 import java.util.List;
@@ -139,6 +138,10 @@ public class SecurityConfig {
                         // Public album browsing
                         .requestMatchers(HttpMethod.GET, "/api/albums/**")
                         .permitAll()
+
+                        // Personalized recommendations are account-specific.
+                        .requestMatchers("/api/recommendations/**")
+                        .authenticated()
 
                         // User Library APIs - authentication required
                         .requestMatchers("/api/favorites/**")

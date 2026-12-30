@@ -1,8 +1,29 @@
 import { apiRequest } from "./api";
 import type { Song } from "./songService";
 
-// Fetch personalized recommendations for the logged-in user.
-export async function getRecommendations(): Promise<Song[]> {
-  const response = await apiRequest<Song[]>("/recommendations");
+export interface RecommendedSong {
+  song: Song;
+  reason: string;
+}
+
+export interface RecommendationFeed {
+  recommendations: RecommendedSong[];
+  topGenres: string[];
+  topArtists: string[];
+  likedSongCount: number;
+  listeningHistoryCount: number;
+  personalized: boolean;
+  message: string;
+}
+
+export async function getRecommendations(limit = 24): Promise<RecommendationFeed> {
+  const response = await apiRequest<RecommendationFeed>(
+    `/recommendations?limit=${encodeURIComponent(String(limit))}`,
+  );
+
+  if (!response.success || !response.data) {
+    throw new Error(response.message || "Unable to load recommendations.");
+  }
+
   return response.data;
 }

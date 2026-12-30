@@ -812,6 +812,7 @@ setActivePage("home");
       "admin",
       "albums",
       "genres",
+      "recommendations",
     ];
 
     if (validPages.includes(page as Page)) {

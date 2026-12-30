@@ -7,6 +7,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: minlight_music
+      MYSQL_USER: ${DB_APP_USERNAME}
+      MYSQL_PASSWORD: ${DB_APP_PASSWORD}
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:

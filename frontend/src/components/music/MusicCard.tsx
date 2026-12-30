@@ -8,6 +8,7 @@ interface MusicCardProps {
   isLiked: boolean;
   onToggleLike: () => void;
   onAddToPlaylist: () => void;
+  recommendationReason?: string;
 }
 
 function MusicCard({
@@ -18,6 +19,7 @@ function MusicCard({
   isLiked,
   onToggleLike,
   onAddToPlaylist,
+  recommendationReason,
 }: MusicCardProps) {
   return (
     <article className="music-card">
@@ -69,6 +71,9 @@ function MusicCard({
       </div>
 
       <div className="music-card-info">
+        {recommendationReason && (
+          <span className="music-card-recommendation-reason">{recommendationReason}</span>
+        )}
         <h3 title={title}>{title}</h3>
         <p title={artist}>{artist}</p>
 

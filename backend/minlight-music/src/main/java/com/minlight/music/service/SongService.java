@@ -147,7 +147,7 @@ public class SongService {
 
     @Transactional(readOnly = true)
     public List<SongResponse> getAllApprovedSongs() {
-        return songRepository.findApprovedSongsNative()
+        return songRepository.findByStatus(SongStatus.APPROVED)
                 .stream()
                 .map(this::mapToResponse)
                 .toList();

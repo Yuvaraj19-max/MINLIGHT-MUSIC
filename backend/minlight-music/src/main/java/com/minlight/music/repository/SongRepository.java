@@ -1,4 +1,3 @@
-
 package com.minlight.music.repository;
 
 import org.springframework.data.domain.Page;
@@ -8,13 +7,14 @@ import com.minlight.music.enums.SongStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.EntityGraph;
 
 import java.util.List;
 
 public interface SongRepository extends JpaRepository<Song, Long>, JpaSpecificationExecutor<Song> {
 
-        @Query(value = "SELECT * FROM songs WHERE status = 'APPROVED'", nativeQuery = true)
-        List<Song> findApprovedSongsNative();
+        @EntityGraph(attributePaths = {"genre", "album"})
+        List<Song> findByStatus(SongStatus status);
 
     List<Song> findByTitleContainingIgnoreCase(String title);
 
@@ -24,7 +24,6 @@ public interface SongRepository extends JpaRepository<Song, Long>, JpaSpecificat
 
     List<Song> findByAlbumId(Long albumId);
 
-    List<Song> findByStatus(SongStatus status);
     
     List<Song> findBySubmittedById(Long userId);
 

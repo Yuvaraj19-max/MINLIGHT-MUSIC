@@ -36,3 +36,24 @@ secrets.json
 
 # Local database backups
 *.sql
+
+# Root-level duplicate Gradle project and generated files
+/.gradle/
+/build/
+/src/
+
+# Gradle caches and build output anywhere
+**/.gradle/
+**/build/
+
+# Temporary backups and editor-generated files
+*.backup
+*.before-recovery
+*.tmp
+
+# Java build artifacts
+*.class
+*.jar
+
+# Local diagnostic output
+frontend/build-error.txt

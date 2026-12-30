@@ -236,3 +236,20 @@
     transition: none;
   }
 }
+
+
+/* Context label used by personalized recommendation cards. */
+.music-card-recommendation-reason {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 5px 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent-light) 28%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-purple) 12%, transparent);
+  color: var(--accent-light);
+  font-size: 10px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
