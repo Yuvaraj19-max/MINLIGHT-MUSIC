@@ -13,6 +13,7 @@ const groups = [
     title: 'DISCOVER',
     items: [
       { page: 'home', label: 'Home', icon: '⌂' },
+      { page: 'recommendations', label: 'For You', icon: '✦' },
       { page: 'search', label: 'Explore', icon: '⌕' },
       { page: 'youtube', label: 'YouTube Music', icon: '▶' },
       { page: 'albums', label: 'Albums', icon: '▣' },

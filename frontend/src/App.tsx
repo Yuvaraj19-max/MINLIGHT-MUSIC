@@ -18,6 +18,7 @@ import Search from "./pages/Search/Search";
 import YouTubeMusic from "./pages/YouTubeMusic/YouTubeMusic";
 import LikedSongs from "./pages/Library/LikedSongs";
 import RecentlyPlayed from "./pages/Library/RecentlyPlayed";
+import Recommendations from "./pages/Recommendations/Recommendations";
 import Library from "./pages/Library/Library";
 import Playlists from "./pages/Playlists/Playlists";
 
@@ -72,7 +73,8 @@ type Page =
   | "help"
   | "artist"
   | "admin"
-  | "genres";
+  | "genres"
+  | "recommendations";
 
 type AuthPage = "login" | "register" | null;
 
@@ -924,6 +926,14 @@ setActivePage(page as Page);
                 />
               )}
 
+              {activePage === "recommendations" && (
+                <Recommendations
+                  likedSongs={favoriteSongs.map((song) => song.id)}
+                  onPlay={handlePlay}
+                  onToggleLike={toggleLike}
+                  onAddToPlaylist={handleAddToPlaylist}
+                />
+              )}
               {activePage === "youtube" && (
                 <YouTubeMusic onPlayYouTube={handlePlayYouTube} />
               )}
@@ -1055,3 +1065,4 @@ setActivePage(page as Page);
 }
 
 export default App;
+
