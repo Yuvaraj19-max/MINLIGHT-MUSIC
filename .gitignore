@@ -1,0 +1,61 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Backend build output and Gradle cache
+backend/minlight-music/.gradle/
+backend/minlight-music/build/
+backend/minlight-music/bin/
+
+# Uploaded user content and local runtime files
+backend/minlight-music/uploads/
+uploads/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Environment and credential files
+credentials.json
+secrets.json
+
+# Local database backups
+*.sql
+
+# Root-level duplicate Gradle project and generated files
+/.gradle/
+/build/
+/src/
+
+# Gradle caches and build output anywhere
+**/.gradle/
+**/build/
+
+# Temporary backups and editor-generated files
+*.backup
+*.before-recovery
+*.tmp
+
+# Java build artifacts
+*.class
+*.jar
+
+# Local diagnostic output
+frontend/build-error.txt
+
+/RESUME_AND_INTERVIEW_NOTES.md

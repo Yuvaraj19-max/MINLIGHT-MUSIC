@@ -1,0 +1,50 @@
+
+:root {
+  /* Background colors */
+  --bg-primary: #0B0912;
+  --bg-secondary: #15111F;
+  --bg-card: #1C1729;
+
+  /* Brand colors */
+  --accent-purple: #8B5CF6;
+  --accent-light: #A78BFA;
+  --accent-dark: #6D28D9;
+
+  /* Text colors */
+  --text-primary: #F5F3FA;
+  --text-secondary: #A39AAF;
+
+  /* Borders */
+  --border-color: #30283D;
+
+  /* Effects */
+  --shadow-purple: 0 0 20px rgba(139, 92, 246, 0.2);
+
+  /* Spacing */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+/* Light theme */
+
+:root[data-theme="light"] {
+  --bg-primary: #F5F3FA;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #EAE5F4;
+
+  --accent-purple: #7C3AED;
+  --accent-light: #6D28D9;
+  --accent-dark: #5B21B6;
+
+  --text-primary: #1F1930;
+  --text-secondary: #716A80;
+
+  --border-color: #DDD5EA;
+
+  --shadow-purple: 0 0 20px rgba(124, 58, 237, 0.12);
+}

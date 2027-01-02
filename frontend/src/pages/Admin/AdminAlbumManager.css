@@ -1,0 +1,418 @@
+
+/* =========================================
+   ADMIN ALBUM MANAGER
+   Laptop and tablet styling only.
+   Mobile styles remain untouched.
+========================================= */
+
+@media screen and (min-width: 601px) {
+
+  .admin-album-manager {
+    margin-top: 24px;
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .admin-album-manager .album-manager-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .admin-album-manager .album-section-eyebrow {
+    display: inline-block;
+    color: #b58aff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+  }
+
+  .admin-album-manager .album-manager-header h2 {
+    font-size: 27px;
+    font-weight: 750;
+    margin: 0 0 9px;
+    color: #ffffff;
+  }
+
+  .admin-album-manager .album-manager-header p,
+  .admin-album-manager .album-form-description,
+  .admin-album-manager .album-track-heading p {
+    color: #aaa7b7;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .admin-album-manager .album-form-section {
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+  }
+
+  .admin-album-manager .album-form-section h3,
+  .admin-album-manager .album-track-heading h3 {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .admin-album-manager .album-form-description {
+    margin-bottom: 22px;
+  }
+
+  .admin-album-manager .album-form {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .admin-album-manager .album-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .admin-album-manager .album-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    color: #e8e4f0;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .admin-album-manager .album-field-full {
+    grid-column: 1 / -1;
+  }
+
+  .admin-album-manager .album-field input,
+  .admin-album-manager .album-field select,
+  .admin-album-manager .album-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid rgba(190, 170, 220, 0.2);
+    border-radius: 10px;
+    outline: none;
+    background: #171522;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .admin-album-manager .album-field textarea {
+    min-height: 105px;
+    resize: vertical;
+  }
+
+  .admin-album-manager .album-field input::placeholder,
+  .admin-album-manager .album-field textarea::placeholder {
+    color: #777386;
+  }
+
+  .admin-album-manager .album-field input:focus,
+  .admin-album-manager .album-field select:focus,
+  .admin-album-manager .album-field textarea:focus {
+    border-color: #a879ff;
+    box-shadow: 0 0 0 3px rgba(168, 121, 255, 0.13);
+  }
+
+  .admin-album-manager .album-field input[type="file"] {
+    padding: 9px;
+    cursor: pointer;
+  }
+
+  .admin-album-manager .album-field input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #302344;
+    color: #d9c3ff;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .admin-album-manager .album-field select option {
+    background: #171522;
+    color: #ffffff;
+  }
+
+  .admin-album-manager .album-submit-btn {
+    justify-self: start;
+    min-width: 175px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a875ff, #7445d4);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .admin-album-manager .album-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .admin-album-manager .album-submit-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .admin-album-manager .album-form-error,
+  .admin-album-manager .album-form-success {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .admin-album-manager .album-form-error {
+    color: #ffaaaa;
+    background: rgba(255, 70, 70, 0.09);
+    border: 1px solid rgba(255, 70, 70, 0.2);
+  }
+
+  .admin-album-manager .album-form-success {
+    color: #9de8b4;
+    background: rgba(50, 200, 100, 0.09);
+    border: 1px solid rgba(50, 200, 100, 0.2);
+  }
+
+  .admin-album-manager .album-track-section {
+    margin-top: 30px;
+    padding-top: 27px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .admin-album-manager .album-track-heading {
+    margin-bottom: 22px;
+  }
+
+  .admin-album-manager .album-track-heading h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+
+  .admin-album-manager .track-form {
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+}
+
+/* Tablet */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .admin-album-manager {
+    padding: 22px;
+  }
+
+  .admin-album-manager .album-form-section,
+  .admin-album-manager .track-form {
+    padding: 18px;
+  }
+
+  .admin-album-manager .album-form-grid {
+    gap: 16px;
+  }
+}
+
+/* Laptop */
+@media screen and (min-width: 901px) {
+  .admin-album-manager {
+    padding: 32px;
+  }
+}
+
+/* =========================================
+   ADMIN ALBUM MANAGER - MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+  .admin-album-manager {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 12px 0;
+    padding: 16px 13px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .admin-album-manager *,
+  .admin-album-manager *::before,
+  .admin-album-manager *::after {
+    box-sizing: border-box;
+  }
+
+  .admin-album-manager .album-manager-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .admin-album-manager .album-manager-header h2 {
+    font-size: 21px;
+    line-height: 1.3;
+    margin: 5px 0 8px;
+  }
+
+  .admin-album-manager .album-manager-header p,
+  .admin-album-manager .album-form-description,
+  .admin-album-manager .album-track-heading p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .admin-album-manager .album-form-section {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 12px;
+    border-radius: 13px;
+  }
+
+  .admin-album-manager .album-form-section h3,
+  .admin-album-manager .album-track-heading h3 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .admin-album-manager .album-form-description {
+    margin-bottom: 18px;
+  }
+
+  .admin-album-manager .album-form,
+  .admin-album-manager .track-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 15px;
+  }
+
+  .admin-album-manager .album-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+  }
+
+  .admin-album-manager .album-field,
+  .admin-album-manager .album-field-full {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e8e4f0;
+  }
+
+  .admin-album-manager .album-field input,
+  .admin-album-manager .album-field select,
+  .admin-album-manager .album-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 11px 12px;
+    border: 1px solid rgba(190, 170, 220, 0.25);
+    border-radius: 9px;
+    background: #171522;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .admin-album-manager .album-field textarea {
+    min-height: 115px;
+    resize: vertical;
+  }
+
+  .admin-album-manager .album-field input[type="file"] {
+    min-height: 48px;
+    padding: 8px;
+    font-size: 12px;
+    overflow: hidden;
+  }
+
+  .admin-album-manager .album-field input[type="file"]::file-selector-button {
+    max-width: 100%;
+    padding: 8px 10px;
+    margin-right: 7px;
+    border: none;
+    border-radius: 7px;
+    background: #302344;
+    color: #d9c3ff;
+    font-size: 12px;
+  }
+
+  .admin-album-manager .album-submit-btn,
+  .admin-album-manager .track-form button {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a875ff, #7445d4);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 750;
+  }
+
+  .admin-album-manager .album-form-error,
+  .admin-album-manager .album-form-success {
+    width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+
+  .admin-album-manager .album-track-section {
+    width: 100%;
+    min-width: 0;
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+
+  .admin-album-manager .album-track-heading {
+    margin-bottom: 16px;
+  }
+
+  .admin-album-manager .track-form {
+    padding: 15px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+}
